@@ -53,7 +53,7 @@ services: # 1. List of apps (containers) you want to run
     volumes: # 6. Permanent storage so data survives updates
       - app-data:/data #    "WHERE_YOU_SAVE_IT:WHERE_THE_APP_LOOKS"
     environment: # 7. App settings / config knobs
-      - TZ=Europe/Athens
+      - TZ=UTC #    e.g. America/New_York, Europe/London, UTC
     restart: unless-stopped # 8. Auto-start on reboot unless you manually stop it
 
 volumes: # 9. Required ONLY if you use Named Volumes (see below)

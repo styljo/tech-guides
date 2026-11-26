@@ -1,26 +1,29 @@
 # Guide: Turning Personal Joplin Notes into Public GitHub Guides
 
-A reusable checklist for taking a polished personal note from **Joplin** and turning it into a clean, safe, shareable Markdown guide for a public GitHub repository (e.g., `dev-guides`).
+A reusable checklist for taking a polished personal note from **Joplin** and turning it into a clean, safe, shareable Markdown guide for a public GitHub repository (e.g., `tech-guides`).
 
 ---
 
 ## 1. The Rule: Joplin vs. GitHub
 
 - **Joplin (Private):** Your working notebook — real local paths, usernames, emails, private IPs, token labels, drafts, and older versions.
-- **GitHub (Public):** Finished, generic guides with **zero personal identifiers** — organized in **one single repo** (e.g., `dev-guides` with an **MIT License**) rather than separate repos per guide.
+- **GitHub (Public):** Finished, generic guides with **zero personal identifiers** — organized in **one single repo** (e.g., `tech-guides` with an **MIT License**) rather than separate repos per guide.
 
 ### Recommended Public Repo Layout
+
 ```text
-dev-guides/
+tech-guides/
 ├── README.md                              # Table of contents linking every guide
 ├── LICENSE                                # MIT License
 ├── docker/
 │   ├── docker-sandbox-guide.md
 │   ├── docker-compose-basics.md
 │   └── docker-volume-backup-guide.md
-├── joplin-obsidian/
-│   ├── joplin-maintenance-guide.md
-│   └── export-pdf-print-stylesheet.md
+├── note-apps/
+│   ├── joplin-maintenance-health-check.md
+│   └── joplin-pdf-export-print-stylesheet.md
+├── rss/
+│   └── rss-bridge-commafeed-guide.md
 └── general/
     └── software-licenses-guide.md
 ```
@@ -29,22 +32,24 @@ dev-guides/
 
 ## 2. When to Stop Polishing (Avoiding Endless AI Review Loops)
 
-AI graders almost always score a finished guide **95–98/100** and invent 3–4 tiny tweaks on every pass. Use this filter so you finish your personal guide cleanly *before* making the public GitHub copy:
+AI graders almost always score a finished guide **95–98/100** and invent 3–4 tiny tweaks on every pass. Use this filter so you finish your personal guide cleanly _before_ making the public GitHub copy:
 
 ### The 2-Pass Rule
+
 1. **Pass 1 (Accuracy & Missing Steps):** Always worth running — catches wrong flags, missing maintenance steps, and real gotchas.
 2. **Pass 2 (Final Edge-Case Check):** Only worth running if Pass 1 added major sections — catches shell mismatches or cross-section inconsistencies.
-3. **Pass 3+ → Stop and lock it in.** Save to Joplin, then run the **Personal → Public** scrub *once* (don't re-grade the scrubbed copy in another loop).
+3. **Pass 3+ → Stop and lock it in.** Save to Joplin, then run the **Personal → Public** scrub _once_ (don't re-grade the scrubbed copy in another loop).
 
 ### The Keep-vs-Ignore Filter
+
 Only edit a guide if a suggestion falls in the **Apply** column:
 
-| Apply (Real Value) | Ignore (Stop Signal / Churn) |
-| :--- | :--- |
-| Fixes a wrong CLI flag, broken command, or `cmd` vs. PowerShell mismatch | Rephrasing sentences that are already clear |
-| Prevents a security leak, lockout, or data loss (e.g., `.git/hooks`, secret in git history) | Stylistic nitpicks (quoting paths without spaces, replacing `mkdir` with verbose syntax) |
-| Adds a genuinely missing lifecycle step (updates, token expiry, cold start) | Moving the same lines back and forth between sections |
-| Fixes actual broken rendering (e.g., broken Joplin `:/` links, swallowed `<tag>` in Mermaid) | Micro-tweaking formatting or hardcoding endpoints that change over time |
+| Apply (Real Value)                                                                           | Ignore (Stop Signal / Churn)                                                             |
+| :------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------- |
+| Fixes a wrong CLI flag, broken command, or `cmd` vs. PowerShell mismatch                     | Rephrasing sentences that are already clear                                              |
+| Prevents a security leak, lockout, or data loss (e.g., `.git/hooks`, secret in git history)  | Stylistic nitpicks (quoting paths without spaces, replacing `mkdir` with verbose syntax) |
+| Adds a genuinely missing lifecycle step (updates, token expiry, cold start)                  | Moving the same lines back and forth between sections                                    |
+| Fixes actual broken rendering (e.g., broken Joplin `:/` links, swallowed `<tag>` in Mermaid) | Micro-tweaking formatting or hardcoding endpoints that change over time                  |
 
 > **Rule of thumb:** The moment a review only produces items from the right column, **stop editing** and move to Section 3.
 
@@ -53,24 +58,27 @@ Only edit a guide if a suggestion falls in the **Apply** column:
 ## 3. Step-by-Step: Personal → Public Checklist
 
 ### Step 1 — Export & Clean Up Filenames
-- Export the note from Joplin as **MD - Markdown** *(not JEX)*.
+
+- Export the note from Joplin as **MD - Markdown** _(not JEX)_.
 - Use **lowercase `kebab-case.md`** filenames (no spaces, parentheses, or numbering prefixes like `0)` or `4)`).
 - Fix any **truncated Joplin export filenames** (Joplin caps long titles around 50 characters).
 - Skip any `(OLDER VERSION)` or scratch copies.
 
 ### Step 2 — Scrub All Personal & Sensitive Info
+
 Replace every personal value with clear placeholders **before** the file ever enters your public repo folder:
 
-| Personal Info to Remove | Replace With |
-| :--- | :--- |
-| Windows username / paths (`C:\Users\<you>\...`, `C:\Github\...`) | `C:\path\to\project` (and `/c/path/to/project` in Linux/WSL/VM) |
-| Full name & email (even GitHub `noreply` emails) | `<Your Name>`, `<your-email>` |
-| GitHub username & private repo names | `<your-github-user>`, `<your-repo>` |
-| API keys, PATs, passwords, webhooks, `.env` values | `<YOUR_API_KEY>` *(never commit real secrets!)* |
-| Personal token labels, device/Wi-Fi names, hostnames | Generic names (e.g., `my-token`, `my-server`) |
+| Personal Info to Remove                                                      | Replace With                                                    |
+| :--------------------------------------------------------------------------- | :-------------------------------------------------------------- |
+| Windows username / paths (`C:\Users\<you>\...`, `C:\Github\...`)             | `C:\path\to\project` (and `/c/path/to/project` in Linux/WSL/VM) |
+| Full name & email (even GitHub `noreply` emails)                             | `<Your Name>`, `<your-email>`                                   |
+| GitHub username & private repo names                                         | `<your-github-user>`, `<your-repo>`                             |
+| API keys, PATs, passwords, webhooks, `.env` values                           | `<YOUR_API_KEY>` _(never commit real secrets!)_                 |
+| Personal token labels, device/Wi-Fi names, hostnames                         | Generic names (e.g., `my-token`, `my-server`)                   |
 | Private LAN IPs (`192.168.x.x`, `10.x.x.x`), Tailscale IPs, personal domains | `<SERVER_IP>` (or RFC 5737 dummy `203.0.113.10`), `example.com` |
 
 #### Quick Leak Check (Run in Windows PowerShell Before Committing)
+
 Edit the pattern list with your own username/name/email/folders and run this on the public file:
 
 ```powershell
@@ -81,24 +89,27 @@ Get-ChildItem -Recurse -Filter *.md | Select-String `
 - **Goal:** Zero matches returned.
 
 ### Step 3 — Adapt for First-Time Readers
+
 - **Add a quick prerequisites callout at the top** (OS requirements, tools needed, and a reminder to replace `<placeholders>`).
-- **Reorder for newcomers:** In personal runbooks, *Everyday Workflow* goes near the top; in public guides, put **First-Time Setup** before *Everyday Workflow* so readers can follow top-to-bottom.
+- **Reorder for newcomers:** In personal runbooks, _Everyday Workflow_ goes near the top; in public guides, put **First-Time Setup** before _Everyday Workflow_ so readers can follow top-to-bottom.
 - **Check shell consistency:** Clearly label blocks that require **PowerShell** vs. `cmd` vs. **Linux bash**.
 
 ### Step 4 — Verify GitHub Markdown & Rendering
+
 - **Broken Joplin links:** Search for `:/` or `../_resources/` — Joplin internal note links and local image attachments won't work on GitHub unless you copy the images into an `assets/` folder or remove the links.
 - **Mermaid diagrams:**
   - Use **forward slashes** inside quoted Windows paths (`"C:/path/to/folder"`) to avoid backslash escape bugs.
   - Escape angle-bracket placeholders inside Mermaid labels as `&lt;placeholder&gt;` so Mermaid doesn't swallow them as unknown HTML tags.
-- **Nested lists under numbered steps:** Use **3 spaces** (`   - `) under `1. ` so GitHub renders sub-bullets properly.
+- **Nested lists under numbered steps:** Use **3 spaces** (`  -`) under `1. ` so GitHub renders sub-bullets properly.
 - **Preview before pushing:** Preview in VS Code / Antigravity IDE (`Ctrl+Shift+V`) or check the rendered page on GitHub right after pushing.
 
 ### Step 5 — Add to Your Public Repo & Push
-> [!CAUTION]
-> **Never commit an unscrubbed personal file first and "clean it up in a second commit."** Git preserves every previous commit in history — anyone can still read the original version. Always scrub first, verify zero matches, *then* copy into the public repo and commit.
 
-1. Copy the verified public file into the right category folder in `dev-guides/`.
-2. Add a clickable link + 1-line description for it in `dev-guides/README.md`.
+> [!CAUTION]
+> **Never commit an unscrubbed personal file first and "clean it up in a second commit."** Git preserves every previous commit in history — anyone can still read the original version. Always scrub first, verify zero matches, _then_ copy into the public repo and commit.
+
+1. Copy the verified public file into the right category folder in `tech-guides/`.
+2. Add a clickable link + 1-line description for it in `tech-guides/README.md`.
 3. Review the exact diff before pushing:
    ```powershell
    git add .
@@ -112,9 +123,10 @@ Get-ChildItem -Recurse -Filter *.md | Select-String `
 
 ## 4. Using This File With an AI Agent (2-Stage Workflow)
 
-Keep this file in your working folder and tell any AI agent: **"Follow `publishing_guides_checklist.md`."**
+Keep this file in your working folder and tell any AI agent: **"Follow `turn-personal-notes-into-public-github-guides.md`."**
 
 ### Stage 1 — Drafting & Polishing the Personal Guide
+
 - Tell the agent to create/improve your **personal guide** (for Joplin).
 - **Agent rules:**
   - Verify commands/flags against real CLI docs/help whenever possible.
@@ -123,7 +135,8 @@ Keep this file in your working folder and tell any AI agent: **"Follow `publishi
   - **Wait** — do **not** generate the public GitHub copy until explicitly asked.
 
 ### Stage 2 — Generating the Public Copy (One-Shot)
-When you are happy with the personal guide, tell the agent: **"Make it ready for public."** *(Or paste the prompt below in any chat):*
+
+When you are happy with the personal guide, tell the agent: **"Make it ready for public."** _(Or paste the prompt below in any chat):_
 
 ```text
 Convert this personal guide into a public, shareable GitHub Markdown guide (<name>_public.md):
