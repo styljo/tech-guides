@@ -11,7 +11,30 @@ Practical tech guides, self-hosting setups, and real-world troubleshooting runbo
 | [Docker Sandboxes (`sbx`) + Antigravity IDE / VS Code](docker/docker-sandbox-guide.md) | Set up an isolated local Hyper-V Linux microVM sandbox on Windows with Remote-SSH and a repository-scoped GitHub token. |
 | [Docker Compose `.yaml` Basics](docker/docker-compose-basics.md) | Plain-English beginner cheat sheet for writing `compose.yaml` files, named volumes vs. bind mounts, networking, and `.env` files. |
 | [Docker Volume Backup & Automation](docker/docker-volume-backup-guide.md) | Free CLI backup, restore, database dumps, and OS-scheduled automation (Windows Task Scheduler & Linux/macOS cron). |
-| [Changedetection.io + CommaFeed on Docker](docker/changedetection-commafeed-setup.md) | Complete self-hosted webpage-change monitor + RSS reader stack with `compose.yaml`, Playwright Chromium, and backups. |
+| [Changedetection.io + CommaFeed on Docker](docker/changedetection-commafeed-setup.md) | Complete self-hosted webpage-change monitor + RSS reader stack with `compose.yaml`, Playwright Chromium, and named-volume backups. |
+
+## Dev, Git & AI Tools
+
+| Guide | Description |
+| :--- | :--- |
+| [Git & GitHub Basics (Beginner Notes)](dev/git-github-basics-guide.md) | Modern daily Git workflow (`switch`, `restore`, `init -b main`), merge-conflict recovery, `.gitignore` safety, and cheat sheet. |
+| [VS Code, Antigravity IDE & Antigravity CLI (`agy`)](dev/vscode-antigravity-ide-cli-guide.md) | Windows reference for VS Code, Antigravity IDE, `agy` CLI flags/commands, Joplin `Ctrl+E` Markdown editing, and extension mirroring. |
+| [Google Antigravity Rules & Workspace Architecture](dev/antigravity-rules-workspace-architecture-guide.md) | Configure `AGENTS.md` / `GEMINI.md` and `.agents/rules/`, understand discovery boundaries & size limits, and manage Windows NTFS junctions safely. |
+
+## Network & Security
+
+| Guide | Description |
+| :--- | :--- |
+| [DNS Privacy Architecture (Android, Windows 11 & Router)](network-security/dns-privacy-architecture-guide.md) | Multi-tier encrypted DNS setup (Router fallback, Android AdGuard DoT, Windows 11 Quad9/Cloudflare DoH PowerShell scripts, and Brave filters). |
+| [Bitwarden KDF & Encryption Key Settings](network-security/bitwarden-kdf-settings-guide.md) | Practical comparison of Argon2id (`32 MiB / 6` vs. `64 MiB / 3`) and PBKDF2 with iOS AutoFill limits, safe backup rules, and key-rotation guardrails. |
+
+## Windows
+
+| Guide | Description |
+| :--- | :--- |
+| [Format Windows with M.2 SSD + Multiple Drives](windows/windows-clean-install-m2-multiple-drives.md) | Prevent EFI bootloader hijacking, BitLocker lockouts, and Intel VMD traps when clean-installing Windows on multi-drive PCs. |
+| [Delete Undeletable or Too-Long-Path Folders](windows/windows-delete-undeletable-folders.md) | Three native Windows rescues (`robocopy /MIR /XJ`, `\\?\` extended-length `rd`, and symlink-safe `takeown`/`icacls`) for stubborn folders. |
+| [Windows 10/11 Registry UI Colors Guide](windows/windows-registry-ui-colors-guide.md) | Non-admin `HKCU` PowerShell & `regedit` tweaks for classic Win32 backgrounds (`Control Panel\Colors`) and inactive DWM title bars (`BBGGRR`). |
 
 ## Note-Taking Apps
 
@@ -19,7 +42,8 @@ Practical tech guides, self-hosting setups, and real-world troubleshooting runbo
 | :--- | :--- |
 | [Joplin Format & Reinstall Migration](note-apps/joplin-format-reinstall-migration-guide.md) | Migrate Joplin across Windows & Linux formats/reinstalls while preserving 100% of notes, plugins, plugin settings, and custom CSS. |
 | [Joplin Batch Image Resize (PowerShell + Attaché)](note-apps/joplin-batch-image-resize-guide.md) | Safely downscale oversized Joplin images on Windows with EXIF orientation handling and non-destructive staging. |
-| [Joplin Maintenance & Health Check](note-apps/joplin-maintenance-health-check.md) | Monthly 1-minute maintenance routine plus a Windows PowerShell script to audit broken links, missing attachments, and 0-byte resources. |
+| [Joplin Maintenance & Health Check](note-apps/joplin-maintenance-health-check.md) | Preventive settings, Windows PowerShell broken-link/0-byte resource audit, and SQLite + Web Clipper API orphan/sync-parity forensics. |
+| [Joplin Hotfolder Plugin Setup & Usage](note-apps/joplin-hotfolder-plugin-guide.md) | Auto-ingest files dropped on PC or phone into Joplin Desktop via a cloud-synced watched folder, with Files On-Demand and source-deletion guardrails. |
 | [Joplin PDF Export Print Stylesheet](note-apps/joplin-pdf-export-print-stylesheet.md) | Clean `@media print` CSS (`userstyle.css`) for justified paragraphs, wrapped code blocks, and copy-paste-safe PDF exports. |
 | [Obsidian PDF Export Print Stylesheet](note-apps/obsidian-pdf-export-print-stylesheet.md) | Clean `@media print` CSS snippet (`pdf-export.css`) for polished Obsidian PDF exports without changing your on-screen theme. |
 
@@ -28,10 +52,19 @@ Practical tech guides, self-hosting setups, and real-world troubleshooting runbo
 | Guide | Description |
 | :--- | :--- |
 | [RSS-Bridge & CommaFeed Quick-Reference](rss/rss-bridge-commafeed-guide.md) | Turn any static webpage without a native feed into a clean RSS/Atom feed using CSS selectors (no local setup required). |
+| [Reddit Private RSS Feeds in CommaFeed](rss/reddit-private-rss-commafeed-guide.md) | Fix Reddit `HTTP 429` rate limits in self-hosted RSS readers using private feed tokens, custom `User-Agent` headers, and OPML OPSEC rules. |
+
+## Gaming
+
+| Guide | Description |
+| :--- | :--- |
+| [ArchiSteamFarm (ASF) Setup & Usage (Windows Portable)](gaming/archisteamfarm-setup-guide.md) | Security-first Windows setup for Steam trading-card farming, `ASF-ui`, refresh-token login without plaintext passwords, and essential commands. |
+| [Claim Free Steam Games & Licenses from Mobile Browser](gaming/steam-claim-free-licenses-mobile.md) | Claim free Steam packages (`SubID`) directly from Android Chrome/Brave using `AddFreeLicense()` or a one-tap bookmarklet. |
 
 ## General & Workflow
 
 | Guide | Description |
 | :--- | :--- |
 | [Practical Guide to Software Licenses](general/software-licenses-guide.md) | Plain-English breakdown of MIT, Apache 2.0, BSD, MPL/LGPL, GPLv3, AGPLv3, and No License with a comparison table and decision flowchart. |
-| [Turning Personal Joplin Notes into Public GitHub Guides](general/turn-personal-notes-into-public-github-guides.md) | Reusable 2-stage workflow, stop-polishing filter, and privacy leak-check checklist for publishing personal notes cleanly. |
+| [Turning Personal Joplin Notes into Public GitHub Guides](general/turn-personal-notes-into-public-github-guides.md) | Reusable 2-stage workflow, stop-polishing filter, AI grading prompts, and PowerShell leak-check checklist for publishing personal notes cleanly. |
+| [Universal System Formatting Guidelines](general/universal-system-formatting-guidelines.md) | Cross-platform rules for emoji spacing, UTF-8/UTF-16 byte limits, Windows `MAX_PATH` vs. 255-byte filenames, NFC/NFD sync traps, and Markdown hygiene. |

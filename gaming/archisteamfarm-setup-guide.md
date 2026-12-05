@@ -1,0 +1,84 @@
+# ArchiSteamFarm (ASF) Setup & Usage Guide (Windows Portable)
+
+**Last Reviewed:** 2026-12-05
+
+A simple, safe guide for running **ArchiSteamFarm (ASF)** natively on Windows (portable folder) to farm Steam trading cards automatically, manage bots through **ASF-ui** (`http://localhost:1242`), and claim free Steam licenses via commands.
+
+> **Security & Cloud-Folder Warning:**
+> - **Never save your plaintext `SteamPassword` inside `config/<BotName>.json`.** Leave it omitted so ASF prompts you interactively on first login and saves only a session refresh token in `config/<BotName>.db`.
+> - **Treat `config/` as sensitive:** `config/<BotName>.db` stores a live Steam refresh token (protected only by ASF's publicly known built-in default key unless you set `ASF_CRYPTKEY` / `--cryptkey`), and any `.maFile` *(only present if you explicitly import a third-party authenticator)* holds 2FA secrets. Never commit `config/` to Git, share it, or leave it in a public folder.
+> - **Where to keep the ASF folder:** Running ASF from a **local-only folder** (e.g., `C:\Tools\ArchiSteamFarm\`) or inside an **encrypted vault** (such as Cryptomator) is the safest and most reliable option. If you prefer running it from a **cloud-synced folder** for portability across PCs:
+>   1. Mark the ASF folder as **Always keep on this device** (cloud *Files On-Demand* stubs break `.exe`/`.db` access).
+>   2. **Never run ASF simultaneously on two PCs** sharing the same synced folder — concurrent writes corrupt `config/ASF.db` and `config/<BotName>.db` into sync conflict copies.
+
+---
+
+## 1. Download & Extract (Windows 64-bit)
+
+1. Download **`ASF-win-x64.zip`** from the official [ArchiSteamFarm Releases](https://github.com/JustArchiNET/ArchiSteamFarm/releases) page *(self-contained — bundles both the .NET runtime and **ASF-ui (`www\`)** out of the box; no separate installs needed)*.
+2. Extract it into its own dedicated local folder (e.g., `C:\Tools\ArchiSteamFarm\`) — or optionally into a cloud-synced folder set to **Always keep on this device**.
+
+---
+
+## 2. Minimal Safe Configuration (`config/`)
+
+You can generate valid configs via the official [ASF Web Config Generator](https://justarchinet.github.io/ASF-WebConfigGenerator/), or create two tiny JSON files inside the `config\` folder:
+
+### A. Global Config (`config\ASF.json`)
+Enables the local **ASF-ui** web panel (`http://localhost:1242`) and sets your 64-bit SteamID as owner so you can send commands from Steam chat or the web UI:
+
+```json
+{
+  "IPC": true,
+  "SteamOwnerID": 76561198000000000
+}
+```
+*(Replace `76561198000000000` with your own 64-bit SteamID64 from [steamid.io](https://steamid.io/). By default, IPC binds to `127.0.0.1:1242` with `"IPCPassword": null` — no password required on localhost; set `"IPCPassword": "<strong-password>"` if you want to protect the local API from other processes or users on the PC.)*
+
+### B. Bot Config (`config\main.json`)
+Name the file anything **except** `ASF.json` (e.g., `main.json` creates a bot named `main`):
+
+```json
+{
+  "Enabled": true,
+  "SteamLogin": "<your-steam-username>"
+}
+```
+- **Why `SteamPassword` is omitted:** Leaving it out keeps your password off disk. On first launch, ASF asks for your password and Steam Guard approval in the console, then stores a refresh token in `config\main.db` so future starts sign in automatically.
+- **Want to farm silently without spamming friends?** Add `"OnlineStatus": 7` (Invisible) or `"OnlineStatus": 0` (Offline) to `main.json` — both still drop cards normally without broadcasting *"In-Game"* status *(use `7` if you still want to send commands via Steam chat; `0` disables Steam chat while keeping ASF-ui working)*.
+
+---
+
+## 3. First Launch & ASF-ui Web Panel
+
+1. Run **`ArchiSteamFarm.exe`** *(if Windows SmartScreen warns about an unsigned GitHub binary on first launch, click **More info → Run anyway**)*.
+2. Enter your Steam password in the console window, then confirm the login via your Steam Mobile Authenticator app (tap **Approve** on your phone) or enter the Steam Guard email code when prompted.
+3. Open **[http://localhost:1242](http://localhost:1242)** in your browser to open **ASF-ui** (view active card drops, remaining games, logs, and run commands).
+4. **Stop cleanly:** Press **`Ctrl+C`** in the ASF console window (or click **Exit** in ASF-ui) rather than force-killing the window so `.db` files flush cleanly before cloud sync runs.
+
+---
+
+## 4. Essential ASF Commands
+
+Run these inside **ASF-ui → Commands** (no `!` prefix needed in ASF-ui; prefix with `!` if sending via Steam chat from your `SteamOwnerID`):
+
+| Goal | Command |
+| :--- | :--- |
+| Check bot & farming status | `status main` *(or `status asf` for all bots)* |
+| Pause / resume farming | `pause main` / `resume main` |
+| Claim a free Steam package (`SubID` from SteamDB) | `addlicense main s/<SubID>` |
+| Claim a free-to-play app (`AppID`) | `addlicense main a/<AppID>` |
+| Claim multiple packages at once | `addlicense main s/<SubID1>,s/<SubID2>` |
+| Redeem a Steam key | `redeem main <STEAM-KEY>` |
+| Send farmed cards to `SteamOwnerID` *(alt bots)* | `loot main` |
+| Generate / confirm 2FA *(if 2FA is linked to ASF)* | `2fa main` / `2faok main` |
+| Check / apply ASF update | `update` |
+
+---
+
+## 5. Practical Safety & Behavior Notes
+
+- **Playing your own games:** ASF automatically detects when you launch a game in the Steam desktop client and **pauses card farming** until you finish (preventing "Logged in elsewhere" kicks).
+- **VAC safety:** ASF uses Steam's client protocol to idle eligible games without touching game files or memory. Even so, let ASF auto-pause (or run `pause main`) before joining VAC-protected multiplayer servers.
+- **Steam rate limits:** Free license claims (`addlicense`) share Steam's ~50 activations/hour limit — avoid spamming huge batches in a single hour.
+- **Auto-updates:** On Windows, ASF checks for updates automatically and restarts itself when a new stable release is available.
