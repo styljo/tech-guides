@@ -7,9 +7,10 @@ A simple, safe guide for running **ArchiSteamFarm (ASF)** natively on Windows (p
 > **Security & Cloud-Folder Warning:**
 > - **Never save your plaintext `SteamPassword` inside `config/<BotName>.json`.** Leave it omitted so ASF prompts you interactively on first login and saves only a session refresh token in `config/<BotName>.db`.
 > - **Treat `config/` as sensitive:** `config/<BotName>.db` stores a live Steam refresh token (protected only by ASF's publicly known built-in default key unless you set `ASF_CRYPTKEY` / `--cryptkey`), and any `.maFile` *(only present if you explicitly import a third-party authenticator)* holds 2FA secrets. Never commit `config/` to Git, share it, or leave it in a public folder.
-> - **Where to keep the ASF folder:** Running ASF from a **local-only folder** (e.g., `C:\Tools\ArchiSteamFarm\`) or inside an **encrypted vault** (such as Cryptomator) is the safest and most reliable option. If you prefer running it from a **cloud-synced folder** for portability across PCs:
->   1. Mark the ASF folder as **Always keep on this device** (cloud *Files On-Demand* stubs break `.exe`/`.db` access).
+> - **Where to keep the ASF folder:** Running ASF from a **local-only folder** (e.g., `C:\Tools\ArchiSteamFarm\`) or inside an **encrypted vault** (such as Cryptomator) is the safest and most reliable option. If you prefer running it from a **cloud-synced folder** or **encrypted cloud vault** for portability across PCs:
+>   1. Mark the ASF (or vault) folder as **Always keep on this device** (cloud *Files On-Demand* stubs break `.exe`/`.db` access).
 >   2. **Never run ASF simultaneously on two PCs** sharing the same synced folder — concurrent writes corrupt `config/ASF.db` and `config/<BotName>.db` into sync conflict copies.
+>   3. **Cryptomator on Windows:** Set **Preferences → Virtual Drive → Volume Type** to **`WinFsp (Local Drive)`** (in addition to marking the vault folder **Always keep on this device**). Standard network-drive/WebDAV mounts can trigger `.NET` `"The network path was not found"` errors when ASF loads plugins. *(Both settings are local to Windows and must be re-applied after a clean OS or Cryptomator reinstall.)*
 
 ---
 
