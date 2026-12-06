@@ -16,7 +16,7 @@ A simple, safe guide for running **ArchiSteamFarm (ASF)** natively on Windows (p
 
 ## 1. Download & Extract (Windows 64-bit)
 
-1. Download **`ASF-win-x64.zip`** from the official [ArchiSteamFarm Releases](https://github.com/JustArchiNET/ArchiSteamFarm/releases) page *(self-contained — bundles both the .NET runtime and **ASF-ui (`www\`)** out of the box; no separate installs needed)*.
+1. Download the self-contained build matching your machine from [ArchiSteamFarm Releases](https://github.com/JustArchiNET/ArchiSteamFarm/releases) — **`ASF-win-x64.zip`** for standard 64-bit Windows PCs *(or **`ASF-win-arm64.zip`** for Windows on ARM, and `ASF-linux-*` / `ASF-osx-*` on Linux/macOS; these self-contained builds bundle both the .NET runtime and **ASF-ui (`www\`)** out of the box)*.
 2. Extract it into its own dedicated local folder (e.g., `C:\Tools\ArchiSteamFarm\`) — or optionally into a cloud-synced folder set to **Always keep on this device**.
 
 ---
@@ -83,4 +83,4 @@ Run these inside **ASF-ui → Commands** (no `!` prefix needed in ASF-ui; prefix
 - **VAC safety:** ASF uses Steam's client protocol to idle eligible games without touching game files or memory. Even so, let ASF auto-pause (or run `pause main`) before joining VAC-protected multiplayer servers.
 - **Steam rate limits:** Free license claims (`addlicense`) share Steam's ~50 activations/hour limit — avoid spamming huge batches in a single hour.
 - **Auto-updates:** On Windows, ASF checks for updates automatically and restarts itself when a new stable release is available.
-- **Manual Refresh / Clean Upgrade:** Stop ASF (`Ctrl+C`), extract a fresh `ASF-win-x64.zip` into a new folder, and copy **only** your personal files from the old `config\` folder (`ASF.json`, `ASF.db`, `<BotName>.json`, `<BotName>.db`, plus any `*.maFile` if used). Leave old binaries, `plugins\`, `www\`, and `logs\` behind.
+- **Manual Refresh / Clean Upgrade (or Moving Machines):** Stop ASF (`Ctrl+C`), extract a fresh build matching your machine (`ASF-win-x64.zip`, `ASF-win-arm64.zip`, or the matching Linux/macOS zip) into a new folder, and copy **only** your personal files from the old `config\` folder (`ASF.json`, `ASF.db`, `<BotName>.json`, `<BotName>.db`, plus any `*.maFile` if used) — `config\` is portable across machines. Leave old binaries, `plugins\`, `www\`, and `logs\` behind.

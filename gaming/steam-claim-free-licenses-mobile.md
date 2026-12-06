@@ -1,6 +1,6 @@
 # Steam - Claim Free Games & Licenses from Mobile Browser
 
-**Last Reviewed:** 2026-12-05
+**Last Reviewed:** 2026-12-06
 
 Claim free-to-keep Steam packages or hidden free licenses straight from a phone browser (Chrome / Brave on Android) without needing a PC or the Steam desktop client.
 
@@ -14,7 +14,7 @@ Claim free-to-keep Steam packages or hidden free licenses straight from a phone 
    AddFreeLicense(<SubID>)
    ```
    *(Full string example: `javascript:AddFreeLicense(620296)`)*
-3. Press **Enter / Go** — Steam executes the claim in your active session and displays a confirmation popup.
+3. Press **Enter / Go** — Steam executes the claim in your active session and displays a confirmation popup *(or an error popup if the SubID is invalid, region-locked, or already owned)*.
 
 ---
 
@@ -25,7 +25,7 @@ Claim free-to-keep Steam packages or hidden free licenses straight from a phone 
   ```text
   javascript:(function(){var id=prompt('Enter SubID:');if(id&&/^\d+$/.test(id.trim()))AddFreeLicense(Number(id.trim()));})();
   ```
-  While signed in on `store.steampowered.com`, tap the address bar, type `Steam Claim`, and tap the bookmark from suggestions.
-- **`SubID` vs. `AppID`:** `AddFreeLicense()` expects the numeric **SubID** (Package ID), not the AppID from the store URL. Look it up on **SteamDB** (`steamdb.info`) under the **Packages** tab.
+  While signed in on `store.steampowered.com`, tap the address bar, type `Steam Claim`, and tap the bookmark from suggestions. *(Opening it from the Bookmarks menu will not execute on the active tab.)*
+- **`SubID` vs. `AppID`:** `AddFreeLicense()` expects the numeric **SubID** (Package ID) of a free (`NoCost`) package, not the AppID from the store URL. Look it up on **SteamDB** (`steamdb.info`) under the **Packages** tab.
 - **Activation rate limit:** Steam limits license/key activations to roughly **50 per hour** — batch-claiming more than that triggers a temporary cooldown error.
 - **Fallback:** Because `AddFreeLicense()` is an undocumented Steam web-store helper, if mobile bookmarklets are blocked or Valve changes the page script, use **SteamDB's "Add Free License" button** or the **"Add to Account"** button on the Steam mobile app / web store.
