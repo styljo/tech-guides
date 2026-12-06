@@ -1,6 +1,6 @@
 # ArchiSteamFarm (ASF) Setup & Usage Guide (Windows Portable)
 
-**Last Reviewed:** 2026-12-05
+**Last Reviewed:** 2026-12-06
 
 A simple, safe guide for running **ArchiSteamFarm (ASF)** natively on Windows (portable folder) to farm Steam trading cards automatically, manage bots through **ASF-ui** (`http://localhost:1242`), and claim free Steam licenses via commands.
 
@@ -83,3 +83,4 @@ Run these inside **ASF-ui → Commands** (no `!` prefix needed in ASF-ui; prefix
 - **VAC safety:** ASF uses Steam's client protocol to idle eligible games without touching game files or memory. Even so, let ASF auto-pause (or run `pause main`) before joining VAC-protected multiplayer servers.
 - **Steam rate limits:** Free license claims (`addlicense`) share Steam's ~50 activations/hour limit — avoid spamming huge batches in a single hour.
 - **Auto-updates:** On Windows, ASF checks for updates automatically and restarts itself when a new stable release is available.
+- **Manual Refresh / Clean Upgrade:** Stop ASF (`Ctrl+C`), extract a fresh `ASF-win-x64.zip` into a new folder, and copy **only** your personal files from the old `config\` folder (`ASF.json`, `ASF.db`, `<BotName>.json`, `<BotName>.db`, plus any `*.maFile` if used). Leave old binaries, `plugins\`, `www\`, and `logs\` behind.
