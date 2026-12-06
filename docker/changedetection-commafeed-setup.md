@@ -33,6 +33,9 @@ services:
       # - BASE_URL=http://localhost:5000
     depends_on:
       - playwright-chrome
+    networks:
+      - feed-net
+      - browser-net
     deploy:
       resources:
         limits:
@@ -43,6 +46,8 @@ services:
     image: dgtlmoon/sockpuppetbrowser:latest
     container_name: playwright-chrome
     hostname: playwright-chrome
+    security_opt:
+      - no-new-privileges:true
     # Enables Chromium's internal sandbox inside Docker; on shared/hardened Linux hosts, prefer a custom Chrome seccomp profile instead of SYS_ADMIN
     cap_add:
       - SYS_ADMIN
@@ -52,6 +57,8 @@ services:
       - SCREEN_HEIGHT=1024
       - SCREEN_DEPTH=16
       - MAX_CONCURRENT_CHROME_PROCESSES=5
+    networks:
+      - browser-net
     deploy:
       resources:
         limits:
@@ -72,11 +79,17 @@ services:
       - COMMAFEED_HTTP_CLIENT_BLOCK_LOCAL_ADDRESSES=false
     depends_on:
       - changedetection
+    networks:
+      - feed-net
     deploy:
       resources:
         limits:
           memory: 256M   # raise to 512M if you subscribe to hundreds of feeds
     restart: unless-stopped
+
+networks:
+  feed-net:
+  browser-net:
 
 volumes:
   changedetection-data:
@@ -130,7 +143,8 @@ Once the images finish pulling and the containers start, open the web UIs:
 - **Explicit Project Name (`name: rss-watcher`):** Locks the Compose volume prefix to `rss-watcher_` (`rss-watcher_changedetection-data`, `rss-watcher_commafeed-data`) even if you rename or move the project folder.
 - **Named Volumes (`changedetection-data`, `commafeed-data`):** Managed by Docker inside its Linux virtual disk (WSL2 on Windows). Faster I/O than Windows bind mounts and no host file-permission issues.
 - **Browser Engine (`dgtlmoon/sockpuppetbrowser:latest`):** Official Chromium companion built by the Changedetection.io author for `ws://playwright-chrome:3000`, with stealth patches included (`MAX_CONCURRENT_CHROME_PROCESSES=5` caps simultaneous headless tabs).
-- **`cap_add: - SYS_ADMIN` & `no-new-privileges`:** `SYS_ADMIN` allows Chromium's internal process sandbox to work cleanly inside Docker *(note: `CAP_SYS_ADMIN` is a broad Linux capability — on shared or hardened Linux hosts, prefer a custom Chrome seccomp profile instead)*. `security_opt: [no-new-privileges:true]` prevents privilege escalation inside `changedetection` and `commafeed`. *(For stricter supply-chain stability in production, pin specific version tags or image digests instead of floating `:latest` tags.)*
+- **Isolated Compose Networks (`feed-net` & `browser-net`):** Keeps `playwright-chrome` (`:3000` unauthenticated CDP driver) reachable **only** by `changedetection`, never directly by `commafeed`.
+- **`cap_add: - SYS_ADMIN` & `no-new-privileges`:** `SYS_ADMIN` allows Chromium's internal process sandbox to work cleanly inside Docker *(note: `CAP_SYS_ADMIN` is a broad Linux capability — on shared or hardened Linux hosts, prefer a custom Chrome seccomp profile instead)*. `security_opt: [no-new-privileges:true]` prevents privilege escalation across all three services. *(For stricter supply-chain stability in production, pin specific version tags or image digests instead of floating `:latest` tags.)*
 - **`shm_size: 2gb`:** Raises `/dev/shm` from Docker's 64 MB default to a 2 GB ceiling to prevent `"Aw, Snap!"` tab crashes on heavy pages. Memory is only allocated on demand, not reserved upfront.
 - **`HIDE_REFERER=true`:** Strips the `Referer` header on outgoing requests.
 - **`COMMAFEED_HTTP_CLIENT_BLOCK_LOCAL_ADDRESSES=false`:** Disables CommaFeed's default SSRF block on private/local addresses so it can fetch RSS feeds from `http://changedetection:5000`. Keep this stack private to your trusted local network.

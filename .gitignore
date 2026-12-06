@@ -4,6 +4,9 @@
 *.pem
 *.key
 *.maFile
+*.kdbx
+*.opml
+ASF.json
 
 # Local databases, exports & app profiles (never commit to public guides)
 *.sqlite
@@ -14,7 +17,7 @@
 *.tar.gz
 *.zip
 *.reg
-settings.json
+*settings*.json
 _resources/
 
 # OS / editor noise

@@ -114,7 +114,7 @@ _(Because git identity is stored in `.git/config` inside your mounted Windows fo
   - Your GitHub PAT is stored on the host and injected by `sbx`'s proxy; raw secrets never sit inside the microVM filesystem.
 - **Not isolated on Windows:**
   - Opening `C:\path\to\agent-sandbox` _locally_ in Antigravity IDE / VS Code (without `SSH: agy-sandbox.sbx`) executes commands on your Windows host like any normal folder.
-  - Viewing or editing markdown/code files in Windows apps (e.g., Obsidian or a text editor) is fine, **but never run untrusted executables/scripts, run host `git` commands (modified `.git/hooks`), or open untrusted Mode 1 folders locally in VS Code/Antigravity (tampered `.vscode/tasks.json`, `.vscode/settings.json`, or `.agents/` rules)** — always interact inside the microVM.
+  - Viewing or editing markdown/code files in a plain text editor is fine, **but never run untrusted executables/scripts, run host `git` commands (tampered `.git/hooks` or `.git/config` directives such as `core.fsmonitor` / `core.sshCommand`), or open untrusted Mode 1 folders locally in VS Code/Antigravity (tampered `.vscode/tasks.json`, `.vscode/settings.json`, `.agents/` rules) or Obsidian (malicious `.obsidian/plugins/`)** — always interact inside the microVM.
   - In **Mode 1 (Direct Mount)**, the sandbox has full read/write/delete access to `agent-sandbox` itself; for truly untrusted code that might `rm -rf` its workspace or tamper with `.git`, use **Mode 2 (`--clone`)** or **Mode 3 (No Host Mount)** instead.
 
 ---
@@ -278,7 +278,7 @@ _(If you use Antigravity CLI inside the VM via Google OAuth, re-authenticate onc
    ```powershell
    sbx port publish agy-sandbox 3000:3000
    ```
-3. Open `http://localhost:3000` in your Windows browser.
+3. Open `http://localhost:3000` in your Windows browser *(security tip: for untrusted sandbox web apps, use an **Incognito / separate browser profile** or distinct loopback host like `http://127.0.0.2:3000` — browsers share cookies across ports on `localhost`, which could touch other local web apps you run on `:5000` / `:8082`)*.
 4. Check or remove mappings anytime:
    ```powershell
    sbx port ls agy-sandbox

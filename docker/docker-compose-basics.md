@@ -48,8 +48,8 @@ services: # 1. List of apps (containers) you want to run
   my-app: # 2. Service name (you invent this — lowercase, no spaces)
     image: author/app:latest # 3. App to download from Docker Hub / GitHub
     container_name: my-app # 4. Friendly name shown in `docker ps`
-    ports: # 5. Open a "door" from your PC to the container
-      - "8080:80" #    "YOUR_PC_PORT:APP_INSIDE_PORT"
+    ports: # 5. Open a "door" from your PC to the container (127.0.0.1 = this PC only)
+      - "127.0.0.1:8080:80" #    "127.0.0.1:YOUR_PC_PORT:APP_INSIDE_PORT"
     volumes: # 6. Permanent storage so data survives updates
       - app-data:/data #    "WHERE_YOU_SAVE_IT:WHERE_THE_APP_LOOKS"
     environment: # 7. App settings / config knobs
@@ -191,7 +191,7 @@ DB_PASSWORD=supersecret
 services:
   my-app:
     ports:
-      - "${APP_PORT}:80"
+      - "127.0.0.1:${APP_PORT}:80"
     environment:
       - DB_PASS=${DB_PASSWORD}
 ```
@@ -213,7 +213,7 @@ Every `KEY=VALUE` line in `.env` is passed directly into `my-app` as an environm
 
 - No spaces around `=` (`APP_PORT=8080`, not `APP_PORT = 8080`).
 - **Applying edits:** After changing `.env`, run `docker compose up -d` to recreate the container — `docker compose restart` will **not** reload updated `.env` values.
-- Run `docker compose config` to verify Docker filled in your `${...}` placeholders correctly.
+- Run `docker compose config --quiet` to validate syntax without printing secrets *(note: plain `docker compose config` prints every resolved `.env` password/token in plaintext to your terminal)*.
 - If a project has no passwords or API keys, you don't need a `.env` file — keeping everything in `compose.yaml` is simpler.
 
 ---

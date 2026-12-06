@@ -1,6 +1,6 @@
 # Joplin Hotfolder Plugin Setup & Usage
 
-**Last Reviewed:** 2026-12-05
+**Last Reviewed:** 2026-12-06
 
 How to set up the **Joplin Hotfolder** plugin ([`io.github.jackgruber.hotfolder`](https://github.com/JackGruber/joplin-plugin-hotfolder)) with a cloud-synced inbox folder so files dropped on your PC or phone automatically import into Joplin Desktop.
 
@@ -35,7 +35,7 @@ How to set up the **Joplin Hotfolder** plugin ([`io.github.jackgruber.hotfolder`
 
 ## 3. Important Caveats & Guardrails
 
-- **Deletes source files after import:** Treat the watched folder strictly as a one-way **inbox** — never move your only copy of a file you still need in regular cloud storage into it.
+- **Deletes source files after import (Cloud Recycle Bin privacy note):** Treat the watched folder strictly as a one-way **inbox** — never move your only copy of a file you still need in regular cloud storage into it. Also **avoid dropping sensitive documents into an unencrypted cloud-synced Hotfolder**: even though Hotfolder deletes files after import, cloud providers keep deleted files in their **Cloud Recycle Bin / Version History** for 30+ days, bypassing Joplin E2EE.
 - **Both desktop clients must run for mobile drops:** Mobile Joplin cannot execute Hotfolder, and the plugin only watches a local disk path — both your cloud sync client and Joplin Desktop must be running and synced for mobile uploads to import.
 - **No overwrites on duplicate names:** Each imported file creates a new note titled after its filename; it will not overwrite an existing note with the same title.
 - **Avoid huge binaries:** Keep large videos, installers, and multi-hundred-MB archives in regular cloud storage rather than Joplin so your sync database stays fast and lean.

@@ -19,12 +19,12 @@ Safely batch-resize oversized images already stored in Joplin on **Windows** (us
 
 ## Step 2: Copy Oversized Images to a Staging Folder
 
-This script is **read-only** on Joplin—it only _copies_ `.jpg`, `.jpeg`, and `.png` files `>= 1 MB` into a **non-cloud-synced local folder** (`C:\Temp\joplin_resize\staging_resize`) so private receipts/documents are never accidentally uploaded in plaintext by OneDrive Desktop sync.  
+This script is **read-only** on Joplin—it only _copies_ `.jpg`, `.jpeg`, and `.png` files `>= 1 MB` into a **non-cloud-synced, user-private local temp folder** (`%LOCALAPPDATA%\Temp\joplin_resize\staging_resize`) so private receipts/documents are neither uploaded in plaintext by OneDrive Desktop sync nor readable by other local Windows accounts.  
 _(Change `1MB` to `500KB` if you want to include smaller images too.)_
 
 ```powershell
 $src = "$env:USERPROFILE\.config\joplin-desktop\resources"
-$dst = "C:\Temp\joplin_resize\staging_resize"
+$dst = "$env:LOCALAPPDATA\Temp\joplin_resize\staging_resize"
 New-Item -ItemType Directory -Force -Path $dst | Out-Null
 
 $imgs = Get-ChildItem $src -File | Where-Object {
@@ -37,11 +37,11 @@ Write-Output "Copied $($imgs.Count) images totaling $([math]::Round(($imgs | Mea
 
 ---
 
-## Step 3: Batch-Resize Into `C:\Temp\joplin_resize\staging_resized`
+## Step 3: Batch-Resize Into `%LOCALAPPDATA%\Temp\joplin_resize\staging_resized`
 
 What this script does:
 
-- Reads from `C:\Temp\joplin_resize\staging_resize` and writes resized copies to `C:\Temp\joplin_resize\staging_resized` (originals remain untouched for side-by-side comparison).
+- Reads from `%LOCALAPPDATA%\Temp\joplin_resize\staging_resize` and writes resized copies to `%LOCALAPPDATA%\Temp\joplin_resize\staging_resized` (originals remain untouched for side-by-side comparison).
 - Applies all 8 EXIF orientation flags so vertical phone photos never flip sideways.
 - Caps **JPG/JPEG** at max **`1920 px`** (longest side) at **Quality `82`**, and **PNG** at max **`1600 px`** (keeping `.png`) — smaller images are never upscaled.
 - Uses `HighQualityBicubic` + `TileFlipXY` to prevent faint 1px edge halos.
@@ -50,8 +50,8 @@ What this script does:
 
 ```powershell
 Add-Type -AssemblyName System.Drawing
-$inDir  = "C:\Temp\joplin_resize\staging_resize"
-$outDir = "C:\Temp\joplin_resize\staging_resized"
+$inDir  = "$env:LOCALAPPDATA\Temp\joplin_resize\staging_resize"
+$outDir = "$env:LOCALAPPDATA\Temp\joplin_resize\staging_resized"
 New-Item -ItemType Directory -Force -Path $outDir | Out-Null
 Remove-Item "$outDir\*" -Force -ErrorAction SilentlyContinue
 
@@ -149,7 +149,7 @@ Write-Output "Before: $([math]::Round($beforeBytes/1MB,1)) MB -> After: $([math]
 
 ### Quality Check Before Replacing
 
-Open 3–4 resized images in `C:\Temp\joplin_resize\staging_resized` (especially any receipts, slides, or documents with small text) and verify they look sharp and upright.
+Open 3–4 resized images in `%LOCALAPPDATA%\Temp\joplin_resize\staging_resized` (especially any receipts, slides, or documents with small text) and verify they look sharp and upright.
 
 ---
 
@@ -159,7 +159,7 @@ Open 3–4 resized images in `C:\Temp\joplin_resize\staging_resized` (especially
 
 1.  Go to **Tools > Options > Plugins**, search **`Attaché`**, install it, and restart Joplin.
 2.  Go to **Tools > Options > Attaché**:
-    - Set **Path** to an empty dedicated local folder (e.g., `C:\Temp\joplin_resize\attache_folder`).
+    - Set **Path** to an empty dedicated local folder (e.g., `%LOCALAPPDATA%\Temp\joplin_resize\attache_folder`).
     - Keep **Run on start and after sync** turned **OFF** so you control when it runs.
     - Restart Joplin once so Attaché creates its 2 tracking subfolders inside that folder. **Leave those 2 subfolders untouched.**
 
@@ -167,7 +167,7 @@ Open 3–4 resized images in `C:\Temp\joplin_resize\staging_resized` (especially
 
 _(Tip: Test with **1 non-critical photo** first before copying the full batch into Attaché's root folder — exact menu labels may vary slightly by Attaché version.)_
 
-1.  Copy your resized image(s) from `C:\Temp\joplin_resize\staging_resized` into the **root** of your Attaché folder (not inside its 2 subfolders).
+1.  Copy your resized image(s) from `%LOCALAPPDATA%\Temp\joplin_resize\staging_resized` into the **root** of your Attaché folder (not inside its 2 subfolders).
 2.  **Round 1 (Delete old heavy versions):**
     - Click **Tools > Attaché - Replace/update attachments**.
     - Attaché removes the old attachments and moves your files into its Step 1 tracking subfolder _(notes will temporarily show missing-image placeholders—this is normal)_.
@@ -184,5 +184,5 @@ _(Tip: Test with **1 non-critical photo** first before copying the full batch in
 ## Step 5: Cleanup
 
 1.  Once verified on desktop (and mobile, if used), uninstall **Attaché** under **Tools > Options > Plugins** (optional, keeps Joplin lean).
-2.  Delete the temporary working folder (`C:\Temp\joplin_resize\`).
+2.  Delete the temporary working folder (`%LOCALAPPDATA%\Temp\joplin_resize\`).
 3.  Keep `before_resize.jex` safely in your backup folder until you're 100% happy with everything.

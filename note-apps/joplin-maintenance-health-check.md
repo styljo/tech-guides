@@ -17,15 +17,15 @@ A practical maintenance toolkit for keeping Joplin lean, sync-healthy, and free 
 
 ## 2. Full Broken-Link & 0-Byte Resource Check (Windows PowerShell)
 
-1. Run **File → Export all → MD - Markdown** into a temporary folder (e.g., `Desktop\export_check`).
+1. Run **File → Export all → MD - Markdown** into a **non-cloud-synced, user-private local temp folder** (e.g., `%LOCALAPPDATA%\Temp\joplin_export_check` — avoids Windows 11 OneDrive Desktop sync uploading your plaintext notes).
 2. Close `broken_links_full.csv` in Excel if it is open from a previous run (Excel locks open CSV files on Windows), then open **PowerShell**, update `$folder` if needed, and run:
 
 ```powershell
-$desktop = [Environment]::GetFolderPath('Desktop')
-$folder  = (Join-Path $desktop 'export_check').TrimEnd('\')   # Change to your export folder
+$workDir = Join-Path $env:LOCALAPPDATA 'Temp\joplin_export_check'
+$folder  = $workDir.TrimEnd('\')   # Change if you exported elsewhere
 $root    = "\\?\$folder"
 $resDir  = "$root\_resources"
-$csvOut  = Join-Path $desktop 'broken_links_full.csv'
+$csvOut  = Join-Path $env:LOCALAPPDATA 'Temp\broken_links_full.csv'
 
 # Explicit case-insensitive dictionary (matches Windows NTFS) + supports nested _resources
 $resSizes = New-Object 'System.Collections.Generic.Dictionary[string,long]' ([System.StringComparer]::OrdinalIgnoreCase)
@@ -80,9 +80,9 @@ if ($results.Count -gt 0) {
   $safeResults = $results | ForEach-Object {
     [PSCustomObject]@{
       Type   = $_.Type
-      Note   = if ($_.Note -match '^[=+\-@\t\r]')   { "'" + $_.Note }   else { $_.Note }
+      Note   = if ($_.Note -match '^\s*[=+\-@]')   { "'" + $_.Note }   else { $_.Note }
       Line   = $_.Line
-      Target = if ($_.Target -match '^[=+\-@\t\r]') { "'" + $_.Target } else { $_.Target }
+      Target = if ($_.Target -match '^\s*[=+\-@]') { "'" + $_.Target } else { $_.Target }
     }
   }
   $safeResults | Export-Csv $csvOut -NoTypeInformation -Encoding $csvEnc
@@ -92,7 +92,7 @@ if ($results.Count -gt 0) {
 Write-Output "Done: $($results.Count) items written to $csvOut"
 ```
 
-3. Open **`broken_links_full.csv`** on your Desktop (opens cleanly in Excel with non-ASCII filenames intact and filterable by `Type`), then delete the temporary export folder when done.
+3. Open **`%LOCALAPPDATA%\Temp\broken_links_full.csv`** (opens cleanly in Excel with non-ASCII filenames intact and filterable by `Type`), then delete both the temporary export folder and CSV when done.
 
 ### CSV `Type` Legend
 
@@ -173,7 +173,7 @@ WHERE n.deleted_time = 0
 
 #### Option A — DB Browser for SQLite (GUI / Offline Portable)
 
-1. Quit Joplin (**File → Quit**) — or copy `database.sqlite` *(along with `database.sqlite-wal` and `database.sqlite-shm` if present)* — to a temporary folder (e.g., `Desktop\db_check\`).
+1. Quit Joplin (**File → Quit**) — or copy `database.sqlite` *(along with `database.sqlite-wal` and `database.sqlite-shm` if present)* — to a non-cloud-synced local temp folder (e.g., `%LOCALAPPDATA%\Temp\db_check\`, not `Desktop` if OneDrive Desktop sync is enabled).
 2. Launch **DB Browser for SQLite** → **Open Database (Read Only)** → select the copied file.
 3. Open the **Execute SQL** tab, paste the SQL block from Section 3.2, and press **`F5`**.
 4. Delete the temporary `db_check` copy when finished.
