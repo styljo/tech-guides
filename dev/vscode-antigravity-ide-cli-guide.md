@@ -1,6 +1,6 @@
 # VS Code, Antigravity IDE & Antigravity CLI (`agy`) Guide
 
-**Last Reviewed:** 2026-12-05
+**Last Reviewed:** 2026-12-06
 
 A practical Windows reference covering **VS Code**, **Antigravity IDE**, **Antigravity CLI (`agy`)**, Joplin `Ctrl+E` Markdown editing, extension syncing, and daily PowerShell workflows.
 
@@ -148,7 +148,7 @@ git diff --staged | agy -p "Summarize these changes in 5 bullets"
 | `-c`, `--continue` | Resume the most recent conversation |
 | `-p`, `--print` | Run a single prompt non-interactively and print the result |
 | `-i`, `--prompt-interactive` | Run an initial prompt and stay in interactive mode |
-| `--mode <mode>` | Execution mode: `plan`, `accept-edits`, or `auto` |
+| `--mode <mode>` | Execution mode: `plan`, `accept-edits`, or `auto` *(avoid `auto` on untrusted repos)* |
 | `--model <name>` | Override the model for this session |
 | `--effort <level>` | Reasoning effort: `low`, `medium`, `high`, `xhigh`, or `max` |
 | `--add-dir <path>` | Add extra directories to the workspace (repeatable) |
@@ -187,7 +187,7 @@ Commonly customized keys include:
 - **`colorScheme`**: TUI color theme (e.g., `"tokyo night"`)
 - **`model`**: Default model name for new sessions (list options via `agy models`)
 - **`statusLine`**: Optional custom PowerShell/shell status bar script
-- **`trustedWorkspaces`**: Pre-approved directories that skip workspace trust prompts on launch
+- **`trustedWorkspaces`**: Pre-approved directories that skip workspace trust prompts on launch *(scope strictly to personal/vetted folders — never a broad parent like `C:\projects`)*
 
 ---
 
@@ -208,8 +208,10 @@ Get-Content .\extensions.txt | Where-Object { $_.Trim() } | ForEach-Object {
   & $cli --install-extension $_.Trim()
 }
 
-# 3. Or mirror everything currently in VS Code straight into Antigravity IDE
-# (Note: Microsoft-exclusive Marketplace extensions like Pylance or Remote-* may fail on Open VSX)
+# 3. Or mirror extensions from VS Code into Antigravity IDE
+# (Security note: Antigravity uses Open VSX — review extensions.txt & verify publishers first
+#  so you don't install squatted/unverified Open VSX namespaces; Microsoft-exclusive extensions
+#  like Pylance or Remote-* will also fail on Open VSX)
 code --list-extensions | ForEach-Object { antigravity-ide --install-extension $_ }
 ```
 

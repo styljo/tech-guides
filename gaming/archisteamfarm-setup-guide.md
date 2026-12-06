@@ -6,8 +6,8 @@ A simple, safe guide for running **ArchiSteamFarm (ASF)** natively on Windows (p
 
 > **Security & Cloud-Folder Warning:**
 > - **Never save your plaintext `SteamPassword` inside `config/<BotName>.json`.** Leave it omitted so ASF prompts you interactively on first login and saves only a session refresh token in `config/<BotName>.db`.
-> - **Treat `config/` as sensitive:** `config/<BotName>.db` stores a live Steam refresh token (protected only by ASF's publicly known built-in default key unless you set `ASF_CRYPTKEY` / `--cryptkey`), and any `.maFile` *(only present if you explicitly import a third-party authenticator)* holds 2FA secrets. Never commit `config/` to Git, share it, or leave it in a public folder.
-> - **Where to keep the ASF folder:** Running ASF from a **local-only folder** (e.g., `C:\Tools\ArchiSteamFarm\`) or inside an **encrypted vault** (such as Cryptomator) is the safest and most reliable option. If you prefer running it from a **cloud-synced folder** or **encrypted cloud vault** for portability across PCs:
+> - **Treat `config/` as sensitive:** `config/<BotName>.db` stores a live Steam refresh token (protected only by ASF's publicly known built-in default key unless you supply a custom `ASF_CRYPTKEY` environment variable or `--cryptkey` flag on every launch), and any `.maFile` *(only present if you explicitly import a third-party authenticator)* holds 2FA secrets. Never commit `config/` to Git, share it, or leave it in a public folder.
+> - **Where to keep the ASF folder:** Running ASF from a **local-only folder** (e.g., `C:\Tools\ArchiSteamFarm\`) or inside an **encrypted vault** (such as Cryptomator) is strongly recommended. **Avoid unencrypted cloud-synced folders** unless you set a strong custom `ASF_CRYPTKEY` (e.g., `$env:ASF_CRYPTKEY = "<strong-key>"` before launching ASF — keep the same key on every start). If running from an **encrypted cloud vault** (or synced folder) for portability across PCs:
 >   1. Mark the ASF (or vault) folder as **Always keep on this device** (cloud *Files On-Demand* stubs break `.exe`/`.db` access).
 >   2. **Never run ASF simultaneously on two PCs** sharing the same synced folder — concurrent writes corrupt `config/ASF.db` and `config/<BotName>.db` into sync conflict copies.
 >   3. **Cryptomator on Windows:** Set **Preferences → Virtual Drive → Volume Type** to **`WinFsp (Local Drive)`** (in addition to marking the vault folder **Always keep on this device**). Standard network-drive/WebDAV mounts can trigger `.NET` `"The network path was not found"` errors when ASF loads plugins. *(Both settings are local to Windows and must be re-applied after a clean OS or Cryptomator reinstall.)*
@@ -17,7 +17,7 @@ A simple, safe guide for running **ArchiSteamFarm (ASF)** natively on Windows (p
 ## 1. Download & Extract (Windows 64-bit)
 
 1. Download the self-contained build matching your machine from [ArchiSteamFarm Releases](https://github.com/JustArchiNET/ArchiSteamFarm/releases) — **`ASF-win-x64.zip`** for standard 64-bit Windows PCs *(or **`ASF-win-arm64.zip`** for Windows on ARM, and `ASF-linux-*` / `ASF-osx-*` on Linux/macOS; these self-contained builds bundle both the .NET runtime and **ASF-ui (`www\`)** out of the box)*.
-2. Extract it into its own dedicated local folder (e.g., `C:\Tools\ArchiSteamFarm\`) — or optionally into a cloud-synced folder set to **Always keep on this device**.
+2. Extract it into its own dedicated local folder (e.g., `C:\Tools\ArchiSteamFarm\`) or inside an **encrypted vault** (such as Cryptomator) set to **Always keep on this device**.
 
 ---
 
@@ -31,10 +31,11 @@ Enables the local **ASF-ui** web panel (`http://localhost:1242`) and sets your 6
 ```json
 {
   "IPC": true,
+  "IPCPassword": "<strong-password>",
   "SteamOwnerID": 76561198000000000
 }
 ```
-*(Replace `76561198000000000` with your own 64-bit SteamID64 from [steamid.io](https://steamid.io/). By default, IPC binds to `127.0.0.1:1242` with `"IPCPassword": null` — no password required on localhost; set `"IPCPassword": "<strong-password>"` if you want to protect the local API from other processes or users on the PC.)*
+*(Replace `76561198000000000` with your own 64-bit SteamID64 from [steamid.io](https://steamid.io/). Setting `"IPCPassword"` protects the local `127.0.0.1:1242` API from other local processes, malicious browser extensions, or DNS rebinding — ASF-ui prompts for it once and remembers it. To avoid storing the IPC password in plaintext inside `ASF.json`, generate a PBKDF2 hash via the [ASF Web Config Generator](https://justarchinet.github.io/ASF-WebConfigGenerator/) and set `"IPCPasswordFormat": 2`.)*
 
 ### B. Bot Config (`config\main.json`)
 Name the file anything **except** `ASF.json` (e.g., `main.json` creates a bot named `main`):
@@ -52,7 +53,7 @@ Name the file anything **except** `ASF.json` (e.g., `main.json` creates a bot na
 
 ## 3. First Launch & ASF-ui Web Panel
 
-1. Run **`ArchiSteamFarm.exe`** *(if Windows SmartScreen warns about an unsigned GitHub binary on first launch, click **More info → Run anyway**)*.
+1. *(Recommended before first launch)* Verify the downloaded zip's SHA-256 hash in PowerShell (`Get-FileHash .\ASF-win-x64.zip -Algorithm SHA256`) against the checksum listed on the official GitHub Releases page, then run **`ArchiSteamFarm.exe`** *(if Windows SmartScreen warns about an unsigned GitHub binary after you've verified the hash, click **More info → Run anyway**)*.
 2. Enter your Steam password in the console window, then confirm the login via your Steam Mobile Authenticator app (tap **Approve** on your phone) or enter the Steam Guard email code when prompted.
 3. Open **[http://localhost:1242](http://localhost:1242)** in your browser to open **ASF-ui** (view active card drops, remaining games, logs, and run commands).
 4. **Stop cleanly:** Press **`Ctrl+C`** in the ASF console window (or click **Exit** in ASF-ui) rather than force-killing the window so `.db` files flush cleanly before cloud sync runs.

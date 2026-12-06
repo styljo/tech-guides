@@ -1,8 +1,8 @@
 # Setup Guide: Changedetection.io + CommaFeed on Docker
 
-**Last Reviewed:** 2026-12-05
+**Last Reviewed:** 2026-12-06
 
-This stack runs **Changedetection.io** (with **sockpuppetbrowser / Playwright Chrome** for JavaScript-heavy sites) and **CommaFeed** (with an embedded H2 database) together using `compose.yaml`, **Docker named volumes**, and **LAN-accessible ports**.
+This stack runs **Changedetection.io** (with **sockpuppetbrowser / Playwright Chrome** for JavaScript-heavy sites) and **CommaFeed** (with an embedded H2 database) together using `compose.yaml`, **Docker named volumes**, and **loopback-only (`127.0.0.1`) ports by default** *(with optional LAN/VPN access in Section 7)*.
 
 ---
 
@@ -20,23 +20,30 @@ services:
     image: ghcr.io/dgtlmoon/changedetection.io:latest
     container_name: changedetection
     hostname: changedetection
+    security_opt:
+      - no-new-privileges:true
     ports:
-      - "5000:5000"
+      - "127.0.0.1:5000:5000"
     volumes:
       - changedetection-data:/datastore
     environment:
       - PLAYWRIGHT_DRIVER_URL=ws://playwright-chrome:3000
       - HIDE_REFERER=true
-      # Recommended: uncomment and set your PC's LAN IP (or http://localhost:5000 for PC-only) so diff links inside CommaFeed resolve in your browser
-      # - BASE_URL=http://<your-pc-lan-ip>:5000
+      # Recommended: uncomment http://localhost:5000 (or your LAN/VPN URL if exposed) so diff links inside CommaFeed resolve in your browser
+      # - BASE_URL=http://localhost:5000
     depends_on:
       - playwright-chrome
+    deploy:
+      resources:
+        limits:
+          memory: 512M
     restart: unless-stopped
 
   playwright-chrome:
     image: dgtlmoon/sockpuppetbrowser:latest
     container_name: playwright-chrome
     hostname: playwright-chrome
+    # Enables Chromium's internal sandbox inside Docker; on shared/hardened Linux hosts, prefer a custom Chrome seccomp profile instead of SYS_ADMIN
     cap_add:
       - SYS_ADMIN
     shm_size: 2gb
@@ -45,13 +52,19 @@ services:
       - SCREEN_HEIGHT=1024
       - SCREEN_DEPTH=16
       - MAX_CONCURRENT_CHROME_PROCESSES=5
+    deploy:
+      resources:
+        limits:
+          memory: 1G
     restart: unless-stopped
 
   commafeed:
     image: athou/commafeed:latest-h2
     container_name: commafeed
+    security_opt:
+      - no-new-privileges:true
     ports:
-      - "8082:8082"
+      - "127.0.0.1:8082:8082"
     volumes:
       - commafeed-data:/commafeed/data
     environment:
@@ -82,12 +95,12 @@ docker compose up -d
 
 Once the images finish pulling and the containers start, open the web UIs:
 
-| Service | Local URL | LAN URL | Default Login |
-| :--- | :--- | :--- | :--- |
-| **Changedetection.io** | `http://localhost:5000` | `http://<your-pc-ip>:5000` | None *(set a password in Settings)* |
-| **CommaFeed** | `http://localhost:8082` | `http://<your-pc-ip>:8082` | `admin` / `admin` *(change right away)* |
+| Service | Local URL | Default Login |
+| :--- | :--- | :--- |
+| **Changedetection.io** | `http://localhost:5000` | None *(set a password in Settings right away)* |
+| **CommaFeed** | `http://localhost:8082` | `admin` / `admin` *(change right away)* |
 
-> **Security tip:** Because ports `5000` and `8082` are exposed to your local network (`0.0.0.0`), change CommaFeed's default `admin` password on first login and consider enabling password protection in Changedetection.io's **Settings** *(Changedetection's RSS feed URLs authenticate via their `?token=...` query parameter, so CommaFeed will continue polling normally even with a UI password enabled)*.
+> **Security tip:** Ports `5000` and `8082` bind strictly to **`127.0.0.1` (this machine only)** by default so neither app is accidentally exposed on LAN/Wi-Fi before passwords are set. Still change CommaFeed's default `admin` password and enable password protection in Changedetection.io's **Settings** on first login *(Changedetection's RSS feed URLs authenticate via their `?token=...` query parameter, so CommaFeed will continue polling normally even with a UI password enabled)*.
 
 ---
 
@@ -117,7 +130,7 @@ Once the images finish pulling and the containers start, open the web UIs:
 - **Explicit Project Name (`name: rss-watcher`):** Locks the Compose volume prefix to `rss-watcher_` (`rss-watcher_changedetection-data`, `rss-watcher_commafeed-data`) even if you rename or move the project folder.
 - **Named Volumes (`changedetection-data`, `commafeed-data`):** Managed by Docker inside its Linux virtual disk (WSL2 on Windows). Faster I/O than Windows bind mounts and no host file-permission issues.
 - **Browser Engine (`dgtlmoon/sockpuppetbrowser:latest`):** Official Chromium companion built by the Changedetection.io author for `ws://playwright-chrome:3000`, with stealth patches included (`MAX_CONCURRENT_CHROME_PROCESSES=5` caps simultaneous headless tabs).
-- **`cap_add: - SYS_ADMIN`:** Allows Chromium's internal process sandbox to work cleanly inside Docker.
+- **`cap_add: - SYS_ADMIN` & `no-new-privileges`:** `SYS_ADMIN` allows Chromium's internal process sandbox to work cleanly inside Docker *(note: `CAP_SYS_ADMIN` is a broad Linux capability — on shared or hardened Linux hosts, prefer a custom Chrome seccomp profile instead)*. `security_opt: [no-new-privileges:true]` prevents privilege escalation inside `changedetection` and `commafeed`. *(For stricter supply-chain stability in production, pin specific version tags or image digests instead of floating `:latest` tags.)*
 - **`shm_size: 2gb`:** Raises `/dev/shm` from Docker's 64 MB default to a 2 GB ceiling to prevent `"Aw, Snap!"` tab crashes on heavy pages. Memory is only allocated on demand, not reserved upfront.
 - **`HIDE_REFERER=true`:** Strips the `Referer` header on outgoing requests.
 - **`COMMAFEED_HTTP_CLIENT_BLOCK_LOCAL_ADDRESSES=false`:** Disables CommaFeed's default SSRF block on private/local addresses so it can fetch RSS feeds from `http://changedetection:5000`. Keep this stack private to your trusted local network.
@@ -193,12 +206,12 @@ docker compose up -d
 
 ## 7. Optional Tweaks
 
-### Restrict access to this computer only
+### Optional: Access from Your Phone or Local Network (LAN / VPN)
 
-Because `COMMAFEED_HTTP_CLIENT_BLOCK_LOCAL_ADDRESSES=false` disables CommaFeed's SSRF protection for local/private IPs, **never expose this stack to untrusted networks or the public internet** (use a private VPN like Tailscale or a locked-down reverse proxy if you need remote access). To restrict dashboards to this computer only, change the `ports:` entries in `compose.yaml` to:
+Because `COMMAFEED_HTTP_CLIENT_BLOCK_LOCAL_ADDRESSES=false` disables CommaFeed's SSRF protection for local/private IPs — and plain HTTP transmits logins, cookies, and `?token=...` RSS URLs in cleartext — **never expose this stack to untrusted Wi-Fi or the public internet**, and **set strong passwords on both apps first**.
 
-- `"127.0.0.1:5000:5000"`
-- `"127.0.0.1:8082:8082"`
+- **Safest remote/phone access:** Keep `127.0.0.1:` bindings and put the stack behind a private encrypted tunnel (e.g., **Tailscale** / **WireGuard**) or a **TLS reverse proxy** (Caddy / Nginx / Traefik).
+- **Trusted home LAN only:** If you choose to bind on LAN, change `ports:` to `"5000:5000"` and `"8082:8082"`, set `BASE_URL=http://<your-pc-lan-ip>:5000`, and remember that on Linux hosts Docker's `iptables` rules bypass `ufw` by default for `0.0.0.0` port bindings.
 
 ### Lower RAM usage (without Playwright Chrome)
 

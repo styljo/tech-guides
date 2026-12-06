@@ -49,7 +49,8 @@ How to move or restore Joplin after an **OS format**, **reinstall**, or **migrat
      pgrep -i joplin   # should return nothing
      ```
    - **Instant visual check (both OSes):** Open your `joplin-desktop` folder and confirm temporary SQLite lock files (`database.sqlite-wal` and `database.sqlite-shm`) are **gone**. This guarantees the database is cleanly closed and unlocked.
-3. **Archive or copy the entire `joplin-desktop` folder** to an external drive or backup location:
+3. **Archive or copy the entire `joplin-desktop` folder** to an encrypted or offline backup location:
+   > **Security warning:** Even when Joplin E2EE sync is enabled, your local `database.sqlite`, `resources/`, and `settings.json` (which includes sync/API tokens) are stored **unencrypted** inside `joplin-desktop/`. Never upload this `.tar.gz` to plaintext cloud storage without encrypting it first (e.g., inside a Cryptomator/VeraCrypt vault or with `age`/`gpg`), and delete any temporary unencrypted transfer copies after restoring.
    - **Windows (PowerShell — uses built-in `tar.exe`, works consistently across Windows & Linux):**
      ```powershell
      tar -czf "D:\Backups\joplin-desktop-backup-$(Get-Date -Format 'yyyy-MM-dd').tar.gz" -C "$env:USERPROFILE\.config" joplin-desktop

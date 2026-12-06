@@ -1,6 +1,6 @@
 # Guide: Turning Personal Joplin Notes into Public GitHub Guides
 
-**Last Reviewed:** 2026-12-05
+**Last Reviewed:** 2026-12-06
 
 A reusable checklist for taking a polished personal note from **Joplin** and turning it into a clean, safe, shareable Markdown guide for a public GitHub repository (e.g., `tech-guides`).
 
@@ -80,7 +80,7 @@ Edit the pattern list with your own username/name/email/folders and run this on 
 
 ```powershell
 Get-ChildItem -Recurse -Filter *.md | Select-String `
-  -Pattern "yourname|yourusername|@hotmail|@gmail|noreply\.github|C:\\Users\\|\b10\.\d{1,3}\.\d{1,3}\.|192\.168\.|100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.|ghp_|github_pat_|AIza|sk-|Cloud Companion|my_vault|my_cloud_folder|:/[0-9a-f]{32}|_resources/"
+  -Pattern "yourname|yourusername|@hotmail|@gmail|noreply\.github|C:\\Users\\|\b10\.\d{1,3}\.\d{1,3}\.|172\.(1[6-9]|2\d|3[01])\.|192\.168\.|100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.|ghp_|github_pat_|AIza|sk-|AKIA[0-9A-Z]{16}|xox[baprs]-|BEGIN .*PRIVATE KEY|feed=[0-9a-f]{20,}|api\.token|SteamPassword|discord\.com/api/webhooks|Cloud Companion|my_vault|my_cloud_folder|:/[0-9a-f]{32}|_resources/"
 ```
 
 - **Goal:** Zero matches returned.

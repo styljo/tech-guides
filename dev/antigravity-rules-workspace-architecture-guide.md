@@ -1,6 +1,6 @@
 # Google Antigravity Rules & Workspace Architecture Guide
 
-**Last Reviewed:** 2026-12-05
+**Last Reviewed:** 2026-12-06
 
 A practical guide for configuring workspace rules in **Google Antigravity** agents, establishing project isolation boundaries, and managing Windows NTFS directory junctions safely.
 
@@ -81,6 +81,7 @@ flowchart TD
 ### 3.2 Workspace Boundary & Vault Isolation
 - **Repo/Workspace Boundary Stop:** When opening a project (e.g., `C:\path\to\projects\MyProject`), Antigravity walks upward only to the repository/workspace root (`MyProject`). It **never** crosses upward into parent container directories (such as `C:\path\to\projects\`).
 - **Vault Isolation Principle:** Machine-global rules (`~/.gemini/config/rules/`) apply to **all** sessions machine-wide. To keep non-code workspaces (such as a Markdown note vault) free from software-engineering personas, **never place coding-only rules in the global config directory**.
+- **Untrusted Repo Caution (Indirect Prompt Injection):** Because Antigravity automatically discovers `AGENTS.md`, `GEMINI.md`, and `.agents/` inside a workspace, always inspect those files before opening an untrusted third-party repository with an active agent.
 
 ### 3.3 Real Size & Context Budget Limits
 - **Per-File Cap (`24,000` bytes / ~23.4 KiB):** Each individual rule file is capped at 24,000 bytes (after expanding any `@[label](path)` includes) and truncated on line boundaries if larger.

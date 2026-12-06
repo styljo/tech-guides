@@ -1,6 +1,6 @@
 # DNS Privacy Architecture Guide (Android, Windows 11 & Router)
 
-**Last Reviewed:** 2026-12-05
+**Last Reviewed:** 2026-12-06
 
 A practical reference for configuring encrypted DNS, system-wide ad/tracker blocking, and browser privacy across an **Android phone**, **Windows 11 PC**, and **home router** — without draining mobile battery on local loopback VPN apps.
 
@@ -92,7 +92,7 @@ Setting DNS in the legacy Windows Control Panel leaves lookups **unencrypted** (
 
 ### B. Option 2 — Idempotent Admin PowerShell Scripts (Recommended After Fresh Install)
 
-Run in an **Elevated (Administrator) PowerShell** window *(targets every active physical network adapter while skipping virtual Docker/WSL/VPN adapters, and safely updates pre-registered Windows 11 DoH templates without duplicate-entry errors. Tips: if a USB-C dock or mobile-tethered adapter is skipped by `HardwareInterface`, run `Get-NetAdapter` and pass `-InterfaceAlias "<name>"` directly; if your ISP is IPv4-only — check at `https://test-ipv6.com` — or you disabled IPv6 on your adapter, include only the 2 IPv4 addresses in `$quad9` / `$cf` to avoid IPv6 lookup timeouts)*:
+Run in an **Elevated (Administrator) PowerShell** window *(targets every currently connected physical network adapter while skipping virtual Docker/WSL/VPN adapters, and safely updates pre-registered Windows 11 DoH templates without duplicate-entry errors. Tips: because `$_.Status -eq 'Up'` skips offline adapters such as disconnected Wi-Fi, re-run once when switching interfaces — or omit `$_.Status -eq 'Up'` to configure offline physical adapters too; if a USB-C dock or mobile-tethered adapter is skipped by `HardwareInterface`, run `Get-NetAdapter` and pass `-InterfaceAlias "<name>"` directly; if your ISP is IPv4-only — check at `https://test-ipv6.com` — or you disabled IPv6 on your adapter, include only the 2 IPv4 addresses in `$quad9` / `$cf` to avoid IPv6 lookup timeouts; on untrusted/shared LANs, also consider disabling Windows LLMNR/NetBIOS alongside encrypted DNS)*:
 
 **1. Lock Windows 11 to Encrypted Quad9 (IPv4 + IPv6 DoH):**
 

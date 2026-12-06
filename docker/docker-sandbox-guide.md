@@ -53,7 +53,7 @@ flowchart LR
      - **Contents:** Read and write
      - **Metadata:** Read-only _(auto-selected)_
      - **Pull requests / Issues:** Read and write _(optional)_
-     - **Workflows:** Read and write _(optional — only if pushing edits to `.github/workflows/`)_
+     - **Workflows:** Read and write _(optional — omit unless strictly needed; granting `Workflows` lets compromised sandbox code push `.github/workflows/*.yml` to execute on GitHub Actions runners, so never store sensitive Actions secrets in the sandbox repo)_
 3. Run the bootstrap commands in **PowerShell** (on a Windows machine with Hyper-V / Virtual Machine Platform enabled):
 
 ```powershell
@@ -114,7 +114,7 @@ _(Because git identity is stored in `.git/config` inside your mounted Windows fo
   - Your GitHub PAT is stored on the host and injected by `sbx`'s proxy; raw secrets never sit inside the microVM filesystem.
 - **Not isolated on Windows:**
   - Opening `C:\path\to\agent-sandbox` _locally_ in Antigravity IDE / VS Code (without `SSH: agy-sandbox.sbx`) executes commands on your Windows host like any normal folder.
-  - Viewing or editing markdown/code files in Windows apps (e.g., Obsidian or a text editor) is fine, **but never run untrusted executables/scripts (or host `git` commands, which could trigger modified `.git/hooks`) from the folder directly on Windows** — run them inside the microVM.
+  - Viewing or editing markdown/code files in Windows apps (e.g., Obsidian or a text editor) is fine, **but never run untrusted executables/scripts, run host `git` commands (modified `.git/hooks`), or open untrusted Mode 1 folders locally in VS Code/Antigravity (tampered `.vscode/tasks.json`, `.vscode/settings.json`, or `.agents/` rules)** — always interact inside the microVM.
   - In **Mode 1 (Direct Mount)**, the sandbox has full read/write/delete access to `agent-sandbox` itself; for truly untrusted code that might `rm -rf` its workspace or tamper with `.git`, use **Mode 2 (`--clone`)** or **Mode 3 (No Host Mount)** instead.
 
 ---

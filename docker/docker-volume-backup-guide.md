@@ -18,7 +18,7 @@ Docker Desktop restricts built-in **Schedule exports** to paid tiers, while **Qu
 
 * **Stop containers before file-level backups:** If a container is actively writing to files (especially SQLite, PostgreSQL, or MySQL data files), archiving the raw volume can result in a corrupted backup. Always stop the container first (or the entire Compose stack with `docker compose stop` / `docker compose start` if multiple containers share the volume) unless using a database-specific dump tool.
 * **Verify volume names:** Docker Compose projects automatically prefix volume names with the project folder name (e.g., `myproject_db_data`).
-* **Off-site storage:** Store your backup directory inside a synced folder (such as OneDrive, Google Drive, or a network share) or push archives to S3/cloud storage for disaster recovery.
+* **Off-site storage (encrypt sensitive volumes first):** Volume archives often contain plaintext databases, session cookies, or API tokens. Encrypt `.tar.gz` backups (e.g., inside a Cryptomator vault, or with `age`, `gpg`, or `restic`) before syncing them to OneDrive, Google Drive, S3, or other cloud storage.
 
 ---
 
@@ -77,7 +77,7 @@ docker start <container_name>
 Use a PowerShell script combined with **Windows Task Scheduler** to replace Docker Desktop's paid scheduled export feature.
 
 ### Step 1: Create the PowerShell Script
-Save the following script as `C:\Scripts\backup-docker-volume.ps1`:
+Save the following script as `C:\Scripts\backup-docker-volume.ps1` *(restrict NTFS write permissions on `C:\Scripts\` to Administrators / your user only, since the scheduled task runs it with `-ExecutionPolicy Bypass`; pin an explicit Alpine tag like `alpine:3.21` rather than floating `alpine` for production stability)*:
 
 ```powershell
 # Configuration
@@ -105,7 +105,7 @@ try {
   docker run --rm `
     -v "${VolumeName}:/source:ro" `
     -v "${BackupDir}:/backup" `
-    alpine tar -czf "/backup/${ArchiveName}" -C /source .
+    alpine:3.21 tar -czf "/backup/${ArchiveName}" -C /source .
   $BackupExitCode = $LASTEXITCODE
 } finally {
   Write-Output "Starting $ContainerName..."
@@ -210,7 +210,7 @@ If your volume belongs to a relational database, using native dump tools creates
   docker exec <postgres_container> pg_dumpall -c -U <db_user> | gzip > postgres_backup_$(date +%Y-%m-%d).sql.gz
   ```
 
-* **MySQL / MariaDB:** *(passing `MYSQL_PWD` via `-e` avoids exposing the password in process listings; for automated scripts, prefer a read-only `.my.cnf` file or Docker secrets)*
+* **MySQL / MariaDB:** *(note: passing `-e MYSQL_PWD='...'` hides the password inside the container's `mysqldump` argv, **not** from the **host's** process listing or shell history — for real security and automated scripts, prefer a read-only `--defaults-extra-file` (`chmod 600`) or Docker secrets)*
   ```bash
   docker exec -e MYSQL_PWD='<db_password>' <mysql_container> mysqldump -u <db_user> --all-databases | gzip > mysql_backup_$(date +%Y-%m-%d).sql.gz
   ```

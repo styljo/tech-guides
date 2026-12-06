@@ -1,6 +1,6 @@
 # Joplin Maintenance & Health Check
 
-**Last Reviewed:** 2026-12-04
+**Last Reviewed:** 2026-12-06
 
 A practical maintenance toolkit for keeping Joplin lean, sync-healthy, and free of broken attachments, hidden orphaned notes, or Desktop-vs-Mobile count mismatches.
 
@@ -76,7 +76,16 @@ $results = [System.IO.Directory]::EnumerateFiles($root, '*.md', 'AllDirectories'
 $results = @($results)
 $csvEnc  = if ($PSVersionTable.PSVersion.Major -ge 7) { 'utf8BOM' } else { 'UTF8' }   # UTF-8 with BOM so Excel displays non-ASCII filenames cleanly
 if ($results.Count -gt 0) {
-  $results | Export-Csv $csvOut -NoTypeInformation -Encoding $csvEnc
+  # Neutralize leading formula characters (=, +, -, @) so Excel never executes untrusted strings from clipped pages
+  $safeResults = $results | ForEach-Object {
+    [PSCustomObject]@{
+      Type   = $_.Type
+      Note   = if ($_.Note -match '^[=+\-@\t\r]')   { "'" + $_.Note }   else { $_.Note }
+      Line   = $_.Line
+      Target = if ($_.Target -match '^[=+\-@\t\r]') { "'" + $_.Target } else { $_.Target }
+    }
+  }
+  $safeResults | Export-Csv $csvOut -NoTypeInformation -Encoding $csvEnc
 } else {
   'Type,Note,Line,Target' | Set-Content $csvOut -Encoding $csvEnc
 }
@@ -176,15 +185,16 @@ If Python 3 is installed, run this directly in PowerShell *(best run when Joplin
 ```powershell
 $src = "$env:USERPROFILE\.config\joplin-desktop\database.sqlite"
 $tmp = "$env:TEMP\joplin_xray_copy.sqlite"
-Copy-Item -LiteralPath $src -Destination $tmp -Force
-foreach ($ext in '-wal', '-shm') {
-  if (Test-Path -LiteralPath "$src$ext") {
-    Copy-Item -LiteralPath "$src$ext" -Destination "$tmp$ext" -Force
+try {
+  Copy-Item -LiteralPath $src -Destination $tmp -Force
+  foreach ($ext in '-wal', '-shm') {
+    if (Test-Path -LiteralPath "$src$ext") {
+      Copy-Item -LiteralPath "$src$ext" -Destination "$tmp$ext" -Force
+    }
   }
-}
 
-$env:JOPLIN_TMP_DB = $tmp
-@'
+  $env:JOPLIN_TMP_DB = $tmp
+  @'
 import os, pathlib, sqlite3
 uri = pathlib.Path(os.environ['JOPLIN_TMP_DB']).as_uri() + '?mode=ro'
 con = sqlite3.connect(uri, uri=True)
@@ -224,9 +234,11 @@ for row in orphans:
     print('  -', row)
 con.close()
 '@ | python -
-
-Remove-Item -LiteralPath $tmp, "$tmp-wal", "$tmp-shm" -Force -ErrorAction SilentlyContinue
-Remove-Item Env:JOPLIN_TMP_DB
+} finally {
+  # Always remove the unencrypted temporary DB copy even if Python errors or you press Ctrl+C
+  Remove-Item -LiteralPath $tmp, "$tmp-wal", "$tmp-shm" -Force -ErrorAction SilentlyContinue
+  Remove-Item Env:JOPLIN_TMP_DB -ErrorAction SilentlyContinue
+}
 ```
 
 ### 3.4 Safely Un-Orphaning & Deleting Hidden Items (Local Web Clipper API)
@@ -235,13 +247,19 @@ If the X-ray query reports an `OrphanedFolder` or `OrphanedNote`, **re-attach it
 
 1. In Joplin Desktop, open **Tools → Options → Web Clipper** and click **Enable Web Clipper Service**.
 2. Note the **Port** (usually `41184`) and copy the **Authorization token**.
-3. Run the matching PowerShell command *(tip: **always fix `OrphanedFolder` rows before `OrphanedNote` rows** and re-run the X-ray — moving an orphaned parent folder to top level automatically restores any active notes and subfolders nested inside it)*:
+3. Load your token securely into the current PowerShell session **without saving it to PowerShell's persistent command history** (`PSReadLine\ConsoleHost_history.txt`), then run the matching command *(tip: **always fix `OrphanedFolder` rows before `OrphanedNote` rows** and re-run the X-ray — moving an orphaned parent folder to top level automatically restores any active notes and subfolders nested inside it)*:
+
+```powershell
+$port = 41184
+$sec  = Read-Host "Paste Web Clipper token" -AsSecureString
+$bstr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($sec)
+$token = [Runtime.InteropServices.Marshal]::PtrToStringAuto($bstr)
+[Runtime.InteropServices.Marshal]::ZeroFreeBSTR($bstr)
+```
 
 - **Unhide an `OrphanedFolder` by moving it to top level (`parent_id = ""`):**
 
 ```powershell
-$port     = 41184
-$token    = "<paste-web-clipper-token>"
 $folderId = "<orphaned-folder-id>"
 
 Invoke-RestMethod -Method Put `
@@ -253,8 +271,6 @@ Invoke-RestMethod -Method Put `
 - **Unhide an `OrphanedNote` by moving it into a visible notebook** *(create a temporary `Rescue` notebook first and grab its ID via `(Invoke-RestMethod "http://127.0.0.1:$port/search?query=Rescue&type=folder&token=$token").items | Select-Object id, title`)*:
 
 ```powershell
-$port     = 41184
-$token    = "<paste-web-clipper-token>"
 $noteId   = "<orphaned-note-id>"
 $targetNb = "<visible-notebook-id>"
 
@@ -263,6 +279,8 @@ Invoke-RestMethod -Method Put `
   -ContentType "application/json" `
   -Body (@{ parent_id = $targetNb } | ConvertTo-Json)
 ```
+
+*(When finished, run `$token = $null` to clear the variable from memory.)*
 
 4. The previously hidden folder or note immediately appears in Joplin Desktop. Inspect it, either rescue it or **delete it normally through the Joplin UI** (and empty Trash if desired).
 5. Click **Synchronise** on Desktop, then sync Mobile — confirm exact note-count parity and re-run Section 3.3 to confirm **`Orphans found: 0`**.

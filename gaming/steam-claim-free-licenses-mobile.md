@@ -20,7 +20,7 @@ Claim free-to-keep Steam packages or hidden free licenses straight from a phone 
 
 ## Mobile Browser Gotchas & One-Tap Bookmarklet
 
-- **Address bar strips `javascript:` on paste:** Chrome and Brave remove the leading `javascript:` prefix on paste for security — always type `javascript:` manually first.
+- **Address bar strips `javascript:` on paste (Self-XSS safety):** Chrome and Brave remove the leading `javascript:` prefix on paste to protect against Self-XSS attacks — always type `javascript:` manually for your own `AddFreeLicense(<SubID>)` call, and **never** paste untrusted third-party `javascript:` snippets from forums or chat into a signed-in Steam session.
 - **One-tap bookmarklet alternative:** Save a browser bookmark named **`Steam Claim`** with this URL:
   ```text
   javascript:(function(){var id=prompt('Enter SubID:');if(id&&/^\d+$/.test(id.trim()))AddFreeLicense(Number(id.trim()));})();

@@ -47,7 +47,7 @@ If no native feed exists, inspect the webpage to grab two CSS selectors:
 
 ## 3. RSS-Bridge (`CSS Selector Bridge`) Setup
 
-Open a public RSS-Bridge instance, search for **CSS Selector**, and fill in the fields *(note: many public instances disable or rate-limit the generic CSS Selector bridge — if yours doesn't list it, try another public instance or self-host RSS-Bridge via Docker)*:
+Open a public RSS-Bridge instance, search for **CSS Selector**, and fill in the fields *(note: many public instances disable or rate-limit the generic CSS Selector bridge — if yours doesn't list it, try another public instance or self-host RSS-Bridge via Docker. **Security note:** never pass private or token-authenticated URLs through a third-party public RSS-Bridge instance, and if self-hosting with the generic CSS Selector bridge enabled, keep the instance private/local so it cannot be abused as an open SSRF proxy)*:
 
 | RSS-Bridge Field                       | What to Enter                                                                        | Example                                        |
 | :------------------------------------- | :----------------------------------------------------------------------------------- | :--------------------------------------------- |

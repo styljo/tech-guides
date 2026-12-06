@@ -1,0 +1,22 @@
+# Local secrets & environment files
+.env
+.env.*
+*.pem
+*.key
+*.maFile
+
+# Local databases, exports & app profiles (never commit to public guides)
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db
+*.jex
+*.tar.gz
+*.zip
+*.reg
+settings.json
+_resources/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
