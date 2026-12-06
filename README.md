@@ -18,6 +18,7 @@ Practical tech guides, self-hosting setups, and real-world troubleshooting runbo
 | Guide | Description |
 | :--- | :--- |
 | [Git & GitHub Basics (Beginner Notes)](dev/git-github-basics-guide.md) | Modern daily Git workflow (`switch`, `restore`, `init -b main`), merge-conflict recovery, `.gitignore` safety, and cheat sheet. |
+| [Git SSH Commit Signing (Windows & GitHub)](dev/git-ssh-commit-signing-guide.md) | Zero-GPG Windows OpenSSH commit signing setup (`ssh-agent`, GitHub Signing Key, passphrase rotation, and post-format recovery) for green `Verified` badges. |
 | [VS Code, Antigravity IDE & Antigravity CLI (`agy`)](dev/vscode-antigravity-ide-cli-guide.md) | Windows reference for VS Code, Antigravity IDE, `agy` CLI flags/commands, Joplin `Ctrl+E` Markdown editing, and extension mirroring. |
 | [Google Antigravity Rules & Workspace Architecture](dev/antigravity-rules-workspace-architecture-guide.md) | Configure `AGENTS.md` / `GEMINI.md` and `.agents/rules/`, understand discovery boundaries & size limits, and manage Windows NTFS junctions safely. |
 
