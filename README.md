@@ -28,6 +28,7 @@ Practical tech guides, self-hosting setups, and real-world troubleshooting runbo
 | :--- | :--- |
 | [DNS Privacy Architecture (Android, Windows 11 & Router)](network-security/dns-privacy-architecture-guide.md) | Multi-tier encrypted DNS setup (Router fallback, Android AdGuard DoT, Windows 11 Quad9/Cloudflare DoH PowerShell scripts, and Brave filters). |
 | [Bitwarden KDF & Encryption Key Settings](network-security/bitwarden-kdf-settings-guide.md) | Practical comparison of Argon2id (`32 MiB / 6` vs. `64 MiB / 3`) and PBKDF2 with iOS AutoFill limits, safe backup rules, and key-rotation guardrails. |
+| [Filen 50 GB Secondary Backup Pipeline (OneDrive, Cryptomator & Joplin)](network-security/filen-onedrive-cryptomator-joplin-backup-pipeline.md) | Automated 3-2-1 zero-knowledge backup mirror separating two-way sync from AES-256 encrypted Joplin snapshots, with ransomware-safe `Local Backup` reconciliation and bare-metal restore steps. |
 
 ## Windows
 
