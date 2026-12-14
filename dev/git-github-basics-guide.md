@@ -1,6 +1,6 @@
-# Git & GitHub Basics (Beginner Notes)
+# Git & GitHub Daily Workflow & Reference
 
-**Last Reviewed:** 2026-12-05
+**Last Reviewed:** 2026-12-14
 
 ## 1. Mental Model: What Git vs. GitHub Is
 

@@ -1,8 +1,18 @@
 # Universal System Formatting Guidelines (Text, Emojis, Filenames & Sync)
 
-**Last Reviewed:** 2026-12-05
+**Last Reviewed:** 2026-12-14
 
 A cross-platform reference for safe text formatting, emoji usage, filename characters, Markdown hygiene, and sync-friendly naming across Windows, Linux, Android, Joplin, Cloud Storage, and automation pipelines.
+
+---
+
+## Quick Cheat Sheet (10-Second Rules)
+
+- **Always space-shield emojis:** Put a space between any emoji and text (`🏥 Medical`, never `🏥Medical`) and never touch the dot before a file extension (`Draft 📄.docx`, never `Draft.docx📄`).
+- **Keep cloud paths short & ASCII-clean:** Stay well under Windows' 260-character path ceiling (and ~140 bytes per filename inside encrypted vaults); avoid emojis in deep cloud folders.
+- **Avoid the 9 forbidden characters + reserved names:** Never put `/ \ : * ? " < > |`, trailing spaces/dots, or `CON`/`NUL`/`COM1` in filenames — use `-` or `_` instead (`lowercase_with_underscores` for script folders, `kebab-case.md` for public repos).
+- **Save everything in UTF-8 & watch Markdown traps:** Decode legacy ANSI/Windows-1253 text to UTF-8, use `→` instead of ASCII double-hyphen arrows in prose, and wrap placeholder labels in backticks (`` `<Draft>` ``) so renderers don't hide them as HTML.
+- **Use timed events for critical calendar reminders:** Avoid All-Day timed reminders when syncing across web and mobile clients, and clear old alarms before archiving.
 
 ---
 
