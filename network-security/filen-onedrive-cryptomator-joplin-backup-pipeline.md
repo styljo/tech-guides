@@ -13,6 +13,8 @@ This pipeline fixes that by separating three concerns:
 2. **Ransomware-Safe Off-Site Mirror (Filen `Local Backup`):** One-way upload that **ignores local deletions** day-to-day, paired with a controlled periodic `Local to Cloud` cleanup pass.
 3. **Isolated Point-in-Time Joplin Snapshots (Simple Backup → `.7z`):** Excludes Joplin's constantly-churning live sync directory (`Apps/Joplin/`) and mirrors clean, AES-256 encrypted `.jex` archives instead.
 
+> **Why Filen Gives True Provider Independence:** Filen owns 100% of its physical server hardware, housed in ISO 27001-certified (Tier III–IV) colocation data centers exclusively in Germany under EU/GDPR law — with **zero reliance on Microsoft Azure, AWS, or Google Cloud**. A OneDrive/Microsoft outage or account lock shares no underlying cloud infrastructure with your Filen mirror.
+
 ---
 
 ## 1. Unlocking & Keeping the 50 GB Permanent Free Tier
