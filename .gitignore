@@ -1,6 +1,7 @@
 # Local secrets & environment files
 .env
 .env.*
+!.env.example
 *.pem
 *.key
 *.maFile
@@ -9,6 +10,7 @@
 ASF.json
 
 # Local databases, exports & app profiles (never commit to public guides)
+*_private.md
 *.sqlite
 *.sqlite-wal
 *.sqlite-shm
