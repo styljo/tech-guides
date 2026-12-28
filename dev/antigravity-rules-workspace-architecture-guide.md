@@ -119,14 +119,24 @@ globs: "**/{*.{py,js,jsx,ts,tsx,go,rs,java,kt,kts,c,cpp,h,hpp,cs,sh,bash,ps1,bat
 
 *(Notice `.md` is intentionally excluded from `globs` so documentation edits don't trigger code-only personas.)*
 
-### Quick Comparison: Antigravity vs. VS Code Copilot Frontmatter
+### Quick Comparison: Antigravity vs. VS Code Copilot Frontmatter & Paths
 
 If a repository supports both **Antigravity** and **VS Code Copilot** instructions side by side:
 
 | Scope | Antigravity | VS Code Copilot | YAML Frontmatter Required? |
 | :--- | :--- | :--- | :--- |
+| **Global (Machine-Wide)** | `~/.gemini/GEMINI.md` or `~/.gemini/config/rules/` | `~/.copilot/instructions/*.instructions.md` | Optional (`GEMINI.md`) / **Yes** (modular) |
 | **Repo-Wide (Always On)** | `AGENTS.md` / `GEMINI.md` | `.github/copilot-instructions.md` | **No** (plain Markdown applies unconditionally) |
 | **Modular / Scoped** | `.agents/rules/*.md` (`trigger` + `globs`) | `.github/instructions/*.instructions.md` (`applyTo`) | **Yes** |
+
+#### Antigravity `.agents/rules/` Activation Modes
+
+| Activation Mode | Frontmatter `trigger` | Behavior |
+| :--- | :--- | :--- |
+| **Always On** | `always_on` | Automatically loaded on every prompt in this workspace |
+| **Glob** | `glob` | Applies automatically only on files matching `globs` *(max 250 chars — e.g., `*.js`, `src/**/*.ts`)* |
+| **Model Decision** | `model_decision` | Agent decides when to apply based on `description` *(max 250 chars)* |
+| **Manual** | `manual` | Activated only when explicitly referenced via `@mention` in the agent input |
 
 ```yaml
 # .github/instructions/coding.instructions.md (VS Code scoped equivalent)
