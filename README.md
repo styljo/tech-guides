@@ -40,6 +40,7 @@ Practical tech guides, self-hosting setups, and real-world troubleshooting runbo
 | [Format Windows with M.2 SSD + Multiple Drives](windows/windows-clean-install-m2-multiple-drives.md) | Prevent EFI bootloader hijacking, BitLocker lockouts, and Intel VMD traps when clean-installing Windows on multi-drive PCs. |
 | [Delete Undeletable or Too-Long-Path Folders](windows/windows-delete-undeletable-folders.md) | Three native Windows rescues (`robocopy /MIR /XJ`, `\\?\` extended-length `rd`, and symlink-safe `takeown`/`icacls`) for stubborn folders. |
 | [Windows 10/11 Registry UI Colors Guide](windows/windows-registry-ui-colors-guide.md) | Non-admin `HKCU` PowerShell & `regedit` tweaks for classic Win32 backgrounds (`Control Panel\Colors`) and inactive DWM title bars (`BBGGRR`). |
+| [Windows Event Viewer Custom XML Query (Track USB PnP Events)](windows/windows-event-viewer-usb-pnp-xml-query.md) | Custom Event Viewer `<QueryList>` XML and PowerShell `Get-WinEvent -FilterXml` filter targeting `Kernel-PnP/Configuration` and `UserPnp` by Device Instance Path, with `&amp;` escaping and Event ID caveats. |
 
 ## Note-Taking Apps
 
