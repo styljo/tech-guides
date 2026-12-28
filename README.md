@@ -32,6 +32,7 @@ Practical tech guides, self-hosting setups, and real-world troubleshooting runbo
 | [Filen 50 GB Secondary Backup Pipeline (OneDrive, Cryptomator & Joplin)](network-security/filen-onedrive-cryptomator-joplin-backup-pipeline.md) | Automated 3-2-1 zero-knowledge backup mirror separating two-way sync from AES-256 encrypted Joplin snapshots, with ransomware-safe `Local Backup` reconciliation and bare-metal restore steps. |
 | [Android — Disable 2G, Network Modes & VoLTE Configuration](network-security/android-disable-2g-volte-guide.md) | Harden Android cellular connectivity against 2G IMSI catchers using native Android 12–16 toggles or `*#*#4636#*#*` fallbacks, with VoLTE, roaming, emergency-call, and Xiaomi MIUI/HyperOS dialer-code caveats. |
 | [Android — App Stores, F-Droid Repos & 2027 Developer Verification Policy](network-security/android-app-stores-fdroid-2027-policy-guide.md) | Comparison of Android app stores/installers (F-Droid clients, Obtainium, Aurora Store), repo hygiene & SHA-256 verification, and workarounds for Google's 2026–2027 developer verification rollout. |
+| [Remote Access — RustDesk & NetBird Hardening Stack (Windows 11 + Android)](network-security/rustdesk-netbird-hardening-stack-guide.md) | Defense-in-depth remote access combining NetBird WireGuard mesh (local 32-byte PSK + MFA + DNS/IPv6 isolation), RustDesk Dark Mode (`127.0.0.1` + Direct IP `21118` + 2FA), Windows Defender Firewall lockdown, and clean format recovery. |
 
 ## Windows
 
