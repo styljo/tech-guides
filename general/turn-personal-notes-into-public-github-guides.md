@@ -118,7 +118,7 @@ Edit the pattern list with your own username/name/email/folders and run this on 
 
 ```powershell
 Get-ChildItem -Recurse -Filter *.md | Select-String `
-  -Pattern "yourname|yourusername|@hotmail|@gmail|noreply\.github|C:\\Users\\|\b10\.\d{1,3}\.\d{1,3}\.|172\.(1[6-9]|2\d|3[01])\.|192\.168\.|100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.|ghp_|github_pat_|AIza|sk-|AKIA[0-9A-Z]{16}|xox[baprs]-|BEGIN .*PRIVATE KEY|feed=[0-9a-f]{20,}|api\.token|SteamPassword|discord\.com/api/webhooks|Cloud Companion|my_vault|my_cloud_folder|:/[0-9a-f]{32}|_resources/"
+  -Pattern "yourname|yourusername|@hotmail|@gmail|noreply\.github|C:\\Users\\|\b10\.\d{1,3}\.\d{1,3}\.|172\.(1[6-9]|2\d|3[01])\.|192\.168\.|100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.|ghp_|github_pat_|AIza|sk-|AKIA[0-9A-Z]{16}|xox[baprs]-|BEGIN .*PRIVATE KEY|feed=[0-9a-f]{20,}|api\.token|glpat-|Bearer |DATABASE_URL=|password=|\bf[cd][0-9a-f]{2}:|discord\.com/api/webhooks|Cloud Companion|my_vault|my_cloud_folder|:/[0-9a-f]{32}|_resources/"
 ```
 
 - **Goal:** Zero matches returned.
