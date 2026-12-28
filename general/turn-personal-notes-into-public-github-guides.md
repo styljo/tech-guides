@@ -140,6 +140,8 @@ Get-ChildItem -Recurse -Filter *.md | Select-String `
 > [!CAUTION]
 > **Never commit an unscrubbed personal file first and "clean it up in a second commit."** Git preserves every previous commit in history — anyone can still read the original version. Always scrub first, verify zero matches, *then* copy into the public repo and commit.
 
+- **Repo guardrail (`.gitignore`):** Keep `*_private.md`, `*.jex`, `_resources/`, and `.env` in your repo's `.gitignore` so `git add .` can never stage raw Joplin exports or local secrets.
+
 1. Copy the verified public file into the right category folder in `tech-guides/`.
 2. Add a clickable link + 1-line description for it in `tech-guides/README.md`.
 3. Verify your local Git commit identity doesn't expose your personal email (`git config user.email` — set your GitHub `noreply` email if you want privacy in public commit metadata), then review the exact diff before pushing:
