@@ -31,6 +31,7 @@ Practical tech guides, self-hosting setups, and real-world troubleshooting runbo
 | [Bitwarden — Gaming TOTP & Passkey Setup (Steam, Battle.net, PlayStation)](network-security/bitwarden-gaming-totp-passkey-setup.md) | Non-standard TOTP URI formats (`steam://`, 8-digit Battle.net), offline `getpass` seed conversion, trade-hold & push-approval caveats, and Sony Passkey vs. 2SV gotchas. |
 | [Filen 50 GB Secondary Backup Pipeline (OneDrive, Cryptomator & Joplin)](network-security/filen-onedrive-cryptomator-joplin-backup-pipeline.md) | Automated 3-2-1 zero-knowledge backup mirror separating two-way sync from AES-256 encrypted Joplin snapshots, with ransomware-safe `Local Backup` reconciliation and bare-metal restore steps. |
 | [Android — Disable 2G, Network Modes & VoLTE Configuration](network-security/android-disable-2g-volte-guide.md) | Harden Android cellular connectivity against 2G IMSI catchers using native Android 12–16 toggles or `*#*#4636#*#*` fallbacks, with VoLTE, roaming, emergency-call, and Xiaomi MIUI/HyperOS dialer-code caveats. |
+| [Android — App Stores, F-Droid Repos & 2027 Developer Verification Policy](network-security/android-app-stores-fdroid-2027-policy-guide.md) | Comparison of Android app stores/installers (F-Droid clients, Obtainium, Aurora Store), repo hygiene & SHA-256 verification, and workarounds for Google's 2026–2027 developer verification rollout. |
 
 ## Windows
 
