@@ -1,6 +1,6 @@
 # Google Antigravity Rules & Workspace Architecture Guide
 
-**Last Reviewed:** 2026-12-06
+**Last Reviewed:** 2026-12-29
 
 A practical guide for configuring workspace rules in **Google Antigravity** agents, establishing project isolation boundaries, and managing Windows NTFS directory junctions safely.
 
@@ -94,7 +94,7 @@ flowchart TD
 | Parameter | Pattern A: Root `AGENTS.md` / `GEMINI.md` (Recommended) | Pattern B: Modular `.agents/rules/*.md` |
 | :--- | :--- | :--- |
 | **Path** | `<ProjectRoot>\AGENTS.md` *(or `GEMINI.md`)* | `<ProjectRoot>\.agents\rules\<name>.md` |
-| **Trigger Mechanism** | Always active for its directory & subdirectories | Configurable (`always_on`, `glob`, or `model_decision`) |
+| **Trigger Mechanism** | Always active for its directory & subdirectories | Configurable (`always_on`, `glob`, `model_decision`, or `manual`) |
 | **YAML Frontmatter** | Optional (`description`/`summary` only) | Used to declare `trigger`, `description`, and `globs` |
 | **Maintenance** | Self-contained per repo | Modular per-language/per-concern files |
 | **Ideal Use Case** | Clean, portable, single-stack or small-to-medium repos | Complex polyglot monorepos needing glob-scoped rules |
@@ -118,6 +118,23 @@ globs: "**/{*.{py,js,jsx,ts,tsx,go,rs,java,kt,kts,c,cpp,h,hpp,cs,sh,bash,ps1,bat
 ```
 
 *(Notice `.md` is intentionally excluded from `globs` so documentation edits don't trigger code-only personas.)*
+
+### Quick Comparison: Antigravity vs. VS Code Copilot Frontmatter
+
+If a repository supports both **Antigravity** and **VS Code Copilot** instructions side by side:
+
+| Scope | Antigravity | VS Code Copilot | YAML Frontmatter Required? |
+| :--- | :--- | :--- | :--- |
+| **Repo-Wide (Always On)** | `AGENTS.md` / `GEMINI.md` | `.github/copilot-instructions.md` | **No** (plain Markdown applies unconditionally) |
+| **Modular / Scoped** | `.agents/rules/*.md` (`trigger` + `globs`) | `.github/instructions/*.instructions.md` (`applyTo`) | **Yes** |
+
+```yaml
+# .github/instructions/coding.instructions.md (VS Code scoped equivalent)
+---
+description: Enforces coding and security standards across matching project files.
+applyTo: '**' # or scoped globs like '**/*.ts', 'src/api/**'
+---
+```
 
 ---
 
