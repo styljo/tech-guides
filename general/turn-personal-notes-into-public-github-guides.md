@@ -1,6 +1,6 @@
 # Guide: Turning Personal Joplin Notes into Public GitHub Guides
 
-**Last Reviewed:** 2026-12-06
+**Last Reviewed:** 2026-12-28
 
 A reusable checklist for taking a polished personal note from **Joplin** and turning it into a clean, safe, shareable Markdown guide for a public GitHub repository (e.g., `tech-guides`).
 
@@ -31,7 +31,44 @@ tech-guides/
 
 ---
 
-## 2. When to Stop Polishing (Avoiding Endless AI Review Loops)
+## 2. Should This Note Go on GitHub? (The Publish Gate)
+
+Before polishing or scrubbing a note, run it through this 3-step filter. Fewer high-signal guides always beat a cluttered repo.
+
+### Instant Disqualifiers (Keep Private)
+Stop immediately if **any** of these apply:
+- **Broken, obsolete, or abandoned:** You no longer use the setup, it stopped working, or the tool added the feature natively.
+- **Unbuilt core setup / pure theory:** Guides whose main workflow has not been deployed or tested yet (hardware buying plans, "might migrate someday" comparisons). *(Rule: deploy the core workflow, live with it, hit the real bugs — then publish; minor optional future TODOs in an otherwise tested guide can simply be omitted from the public copy.)*
+- **Textbook basics or 1-liners:** Trivially covered by official quickstart docs, a 5-second web search, or a single CLI command.
+- **Pure personal preference / inventory:** Bookmark lists, omnibox URLs, app inventories, hardware/warranty logs, or anything tied to personal accounts.
+
+### The Value Test (Must Pass At Least One)
+A note earns a public spot only if it delivers concrete value after stripping personal details:
+- **Non-obvious gotchas & workarounds** that trip people up (e.g., encoding traps, undocumented limits, mutually exclusive settings).
+- **Battle-tested multi-tool architecture or hardening** that you actually run (with real trade-offs and recovery steps).
+- **Working, reusable code/configs** (scripts, XML/XPath queries, Compose files, stylesheets).
+- **Timely technical/policy breakdown** with actionable workarounds *(always include a `Last Updated` date)*.
+
+### Format Router (Standalone vs. Fold-In vs. Hold)
+
+| Situation | Action |
+| :--- | :--- |
+| Self-contained, tested, passes the Value Test | **Publish as a standalone guide** |
+| Short (~1–2k chars) and extends an already-published guide | **Fold into the existing guide** as a new section |
+| Two small notes covering two sides of one workflow (e.g., PC + Mobile) | **Combine into one unified guide** once both are tested |
+| Useful tiny fix or single snippet that doesn't fit any folder | **GitHub Gist** (or keep private in Joplin) |
+| Core workflow is still untested / unbuilt | **Hold in Joplin** until deployed and verified |
+
+### 30-Second Gut Check
+1. *Did I actually test or run this myself recently?*
+2. *Does it still provide real value once my personal setup/preferences are scrubbed?*
+3. *Would another technical or privacy-minded user genuinely bookmark this?*
+
+> **All 3 = Yes → Ready to polish and scrub.** Any **No** → Keep private (or hold until tested).
+
+---
+
+## 3. When to Stop Polishing (Avoiding Endless AI Review Loops)
 
 AI graders almost always score a finished guide **95–98/100** and invent 3–4 tiny tweaks on every pass. Use this filter so you finish your personal guide cleanly *before* making the public GitHub copy:
 
@@ -50,11 +87,11 @@ Only edit a guide if a suggestion falls in the **Apply** column:
 | Adds a genuinely missing lifecycle step (updates, token expiry, cold start) | Moving the same lines back and forth between sections |
 | Fixes actual broken rendering (e.g., broken Joplin `:/` links, swallowed `<tag>` in Mermaid) | Micro-tweaking formatting or hardcoding endpoints that change over time |
 
-> **Rule of thumb:** The moment a review only produces items from the right column, **stop editing** and move to Section 3.
+> **Rule of thumb:** The moment a review only produces items from the right column, **stop editing** and move to Section 4.
 
 ---
 
-## 3. Step-by-Step: Personal → Public Checklist
+## 4. Step-by-Step: Personal → Public Checklist
 
 ### Step 1 — Export & Clean Up Filenames
 - Export the note from Joplin as **MD - Markdown** *(not JEX)*.
@@ -73,6 +110,7 @@ Replace every personal value with clear placeholders **before** the file ever en
 | API keys, PATs, passwords, webhooks, `.env` values | `<YOUR_API_KEY>` *(never commit real secrets!)* |
 | Personal token labels, device/Wi-Fi names, hostnames | Generic names (e.g., `my-token`, `my-server`) |
 | Private LAN IPs (`192.168.x.x`, `10.x.x.x`), Tailscale IPs, personal domains | `<SERVER_IP>` (or RFC 5737 dummy `203.0.113.10`), `example.com` |
+| Hardware serial numbers, USB Device Instance IDs, MAC addresses | Generic placeholders (e.g., `SERIAL_PLACEHOLDER`, `00:11:22:33:44:55`) |
 | Personal Cloud / Cryptomator companion pointers (`**Cloud Companion:**`, personal cloud folder paths, encrypted vault names) | Remove the entire companion line *(and any leftover `---` divider right above it)* |
 
 #### Quick Leak Check (Run in Windows PowerShell Before Committing)
@@ -115,7 +153,7 @@ Get-ChildItem -Recurse -Filter *.md | Select-String `
 
 ---
 
-## 4. Using This File With an AI Agent (2-Stage Workflow)
+## 5. Using This File With an AI Agent (2-Stage Workflow)
 
 Keep this file in your working folder and tell any AI agent: **"Follow `turn-personal-notes-into-public-github-guides.md`."**
 
@@ -123,7 +161,8 @@ Keep this file in your working folder and tell any AI agent: **"Follow `turn-per
 - Tell the agent to create/improve your **personal guide** (for Joplin).
 - **Agent rules:**
   - Verify commands/flags against real CLI docs/help whenever possible.
-  - Apply at most **2 polish passes** using the **Keep-vs-Ignore Filter** (Section 2).
+  - When asked whether a note belongs in the public repo, evaluate it against the **Publish Gate** (Section 2) before polishing or scrubbing.
+  - Apply at most **2 polish passes** using the **Keep-vs-Ignore Filter** (Section 3).
   - Actively call **🛑 Stop** if review feedback turns into nitpicks or churn.
   - **Wait** — do **not** generate the public GitHub copy until explicitly asked.
 
