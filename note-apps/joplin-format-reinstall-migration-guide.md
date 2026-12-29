@@ -1,5 +1,7 @@
 # Joplin Format & Reinstall Migration Guide — Windows & Linux (100% Settings + Plugins)
 
+**Last Reviewed:** 2026-12-06
+
 How to move or restore Joplin after an **OS format**, **reinstall**, or **migrating to a new PC (including Windows ↔ Linux)** while keeping **every installed plugin, every plugin configuration, custom CSS, shortcuts, and notes** intact.
 
 ---

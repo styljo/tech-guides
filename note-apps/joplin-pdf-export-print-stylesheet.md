@@ -1,5 +1,7 @@
 # Export to PDF in Joplin — Clean Print Stylesheet (`userstyle.css`)
 
+**Last Reviewed:** 2026-11-26
+
 To get clean, justified paragraphs (flush on both the left and right margins) without altering your Markdown source files, add a **Joplin Print CSS snippet** to `userstyle.css`.
 
 This stylesheet:

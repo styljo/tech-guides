@@ -1,5 +1,7 @@
 # Practical Guide to Software Licenses
 
+**Last Reviewed:** 2026-12-29
+
 A plain-English reference to what software licenses actually do, how the major ones compare, and how to pick the right one for your GitHub repositories.
 
 > [!NOTE]
@@ -135,3 +137,7 @@ flowchart TD
 - **Larger public libraries or team/enterprise tools:** **Apache 2.0**
 - **Apps you want to guarantee stay open-source:** **GPLv3** _(or **AGPLv3** for web/server apps)_
 - **Private/proprietary code you don't want reused:** **No License**
+
+### Interactive License Picker
+
+- **[Choose a License](https://choosealicense.com/)** *(maintained by GitHub)* — Interactive license selector with plain-English permissions/conditions/limitations breakdowns and ready-to-copy `LICENSE` templates.

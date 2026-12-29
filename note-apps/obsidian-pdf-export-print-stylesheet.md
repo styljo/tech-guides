@@ -1,5 +1,7 @@
 # Export to PDF in Obsidian — Clean Print Stylesheet (`pdf-export.css`)
 
+**Last Reviewed:** 2026-11-26
+
 To get clean, justified paragraphs (flush on both the left and right margins) when exporting PDFs — without altering your Markdown files or changing how Obsidian looks on screen — use an **Obsidian Print CSS snippet**.
 
 This stylesheet (scoped inside `@media print` so it only affects PDF exports):

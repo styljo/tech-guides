@@ -1,5 +1,7 @@
 # Docker Sandboxes (`sbx`) + Antigravity IDE / VS Code Guide
 
+**Last Reviewed:** 2026-12-06
+
 A practical guide to setting up an isolated local Linux microVM sandbox on Windows using **Docker Sandboxes (`sbx`)**, **Antigravity IDE / VS Code (Remote-SSH)**, and a repository-scoped GitHub token.
 
 > [!NOTE]

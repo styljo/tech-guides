@@ -1,5 +1,7 @@
 # Android — Disable 2G, Network Modes & VoLTE Configuration
 
+**Last Reviewed:** 2026-12-19
+
 A practical security guide for disabling insecure **2G (GSM/EDGE)** on Android, configuring **4G/5G + VoLTE** cleanly, avoiding travel/roaming call failures, and using OEM-specific fallbacks (Stock/Near-Stock Android & Xiaomi MIUI/HyperOS).
 
 > **Prerequisites & Applicability**

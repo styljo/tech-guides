@@ -1,5 +1,7 @@
 # Filen 50 GB Secondary Backup Pipeline (OneDrive, Cryptomator & Joplin)
 
+**Last Reviewed:** 2026-12-18
+
 This guide turns a **Filen 50 GB** zero-knowledge cloud account into an automated off-site backup mirror for a **OneDrive** folder (including **Cryptomator** encrypted vaults) and **Joplin** notes — completing a true **3-2-1 backup system** (`Local PC + Primary Cloud + Zero-Knowledge Off-Site Mirror`) with zero friction in your daily workflow.
 
 ---

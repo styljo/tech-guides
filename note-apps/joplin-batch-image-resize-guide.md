@@ -1,5 +1,7 @@
 # Joplin Batch Image Resize Guide (PowerShell + Attaché plugin)
 
+**Last Reviewed:** 2026-12-06
+
 Safely batch-resize oversized images already stored in Joplin on **Windows** (using Windows PowerShell 5.1 / PowerShell on Windows + `System.Drawing`) without breaking links, losing tags/timestamps, or corrupting sync.
 
 > **Golden Rules**

@@ -1,5 +1,7 @@
 # Docker Volume Backup & Automation Guide
 
+**Last Reviewed:** 2026-12-06
+
 Docker Desktop restricts built-in **Schedule exports** to paid tiers, while **Quick export** requires manual execution. You can achieve full, reliable, and automated backups for free using the Docker CLI and your operating system's native task scheduler.
 
 ---

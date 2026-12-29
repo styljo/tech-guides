@@ -1,5 +1,7 @@
 # Docker Compose `.yaml` Basics — A Guide for Dummies
 
+**Last Reviewed:** 2026-12-06
+
 A plain-English cheat sheet for writing your own `compose.yaml` files from scratch, understanding how **volumes** work, and knowing the exact workflow from blank file to running app.
 
 ---
