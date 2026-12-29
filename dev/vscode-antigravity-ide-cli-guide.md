@@ -1,8 +1,8 @@
-# VS Code, Antigravity IDE & Antigravity CLI (`agy`) Guide
+# Antigravity IDE, Antigravity CLI (`agy`) & VS Code Guide
 
 **Last Reviewed:** 2026-12-06
 
-A practical Windows reference covering **VS Code**, **Antigravity IDE**, **Antigravity CLI (`agy`)**, Joplin `Ctrl+E` Markdown editing, extension syncing, and daily PowerShell workflows.
+A practical Windows reference covering **Antigravity IDE**, **Antigravity CLI (`agy`)**, **VS Code**, Joplin `Ctrl+E` Markdown editing, extension syncing, and daily PowerShell workflows.
 
 ---
 
