@@ -19,8 +19,9 @@ Practical tech guides, self-hosting setups, and real-world troubleshooting runbo
 | :--- | :--- |
 | [Git & GitHub Daily Workflow & Reference](dev/git-github-basics-guide.md) | Modern daily Git workflow (`switch`, `restore`, `init -b main`), merge-conflict recovery, `.gitignore` safety, and cheat sheet. |
 | [Git SSH Commit Signing (Windows & GitHub)](dev/git-ssh-commit-signing-guide.md) | Zero-GPG Windows OpenSSH commit signing setup (`ssh-agent`, GitHub Signing Key, passphrase rotation, and post-format recovery) for green `Verified` badges. |
-| [Antigravity IDE, Antigravity CLI (`agy`) & VS Code](dev/vscode-antigravity-ide-cli-guide.md) | Windows reference for Antigravity IDE, `agy` CLI flags/commands, VS Code, Joplin `Ctrl+E` Markdown editing, and extension mirroring. |
+| [Antigravity IDE, Antigravity CLI (`agy`) & VS Code](dev/antigravity-ide-cli-vscode-guide.md) | Windows reference for Antigravity IDE, `agy` CLI flags/commands, VS Code, Joplin `Ctrl+E` Markdown editing, and extension mirroring. |
 | [Antigravity Rules & Workspace Architecture](dev/antigravity-rules-workspace-architecture-guide.md) | Configure `AGENTS.md` / `GEMINI.md` and `.agents/rules/`, understand discovery boundaries & size limits, and manage Windows NTFS junctions safely. |
+| [Antigravity — Chat Deletion, Cleanup & Privacy Guide](dev/antigravity-chat-deletion-cleanup-privacy-guide.md) | Reusable `/delete-chat` global skill (`ConversationService` API + leftover sweep) and offline Windows PowerShell/Python runbook for `conversation_summaries.db` FTS5/VACUUM compaction and orphan pruning. |
 
 ## Network & Security
 
