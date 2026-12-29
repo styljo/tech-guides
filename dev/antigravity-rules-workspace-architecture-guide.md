@@ -1,4 +1,4 @@
-# Google Antigravity Rules & Workspace Architecture Guide
+# Antigravity Rules & Workspace Architecture Guide
 
 **Last Reviewed:** 2026-12-29
 
