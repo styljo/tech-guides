@@ -586,7 +586,8 @@ If you only sync small folders (or if a future **Filen Desktop** release adds a 
      ```
      *(Uses a temporary `localToCloud` config copy with all your `ignore` rules and deletes it automatically on exit — impossible to forget to switch `syncPairs.json` back to `localBackup`.)*
   3. **Option 2 — Via Filen Desktop (if using GUI pairs):** Pause both pairs → switch `Local Backup` → **`Local to Cloud`** → unpause until idle → pause and switch right back to **`Local Backup`** → unpause.
-  4. **Quarterly Web Check & Restore Drill:** Log into **Filen Web** (resets the 90-day inactivity clock) and *(1–2× per year)* download the latest `all_notebooks.jex.7z` and run `7z t all_notebooks.jex.7z` (integrity check) + a test extraction to prove both the archive and password work.
+  4. **Updating `@filen/cli` & Filen Desktop:** Pure CLI tools do not alert you on updates — check quarterly via `npm outdated -g` *(or **UniGetUI**'s Npm tab on Windows)* and update with `npm install -g @filen/cli@latest` *(avoid WinGet's Bun binary on OneDrive)*, then run one manual `filen sync` to verify `exit code 0` before relying on the scheduled task. *(Check Filen Desktop releases periodically too in case a future version adds native sync intervals or a low-CPU Rust sync engine.)*
+  5. **Quarterly Web Check & Restore Drill:** Log into **Filen Web** (resets the 90-day inactivity clock) and *(1–2× per year)* download the latest `all_notebooks.jex.7z` and run `7z t all_notebooks.jex.7z` (integrity check) + a test extraction to prove both the archive and password work.
 
 ---
 
