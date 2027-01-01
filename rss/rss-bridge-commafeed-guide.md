@@ -1,6 +1,7 @@
 # RSS-Bridge & CommaFeed Quick-Reference Guide
 
-**Last Reviewed:** 2026-12-06
+**Last Reviewed:** 2026-12-06  
+**Related:** [Changedetection.io + CommaFeed on Docker](../docker/changedetection-commafeed-setup.md)
 
 A fast workflow for converting any webpage without an RSS feed into a clean Atom/RSS feed using **RSS-Bridge** and subscribing to it in **CommaFeed**.
 

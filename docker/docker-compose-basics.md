@@ -1,6 +1,7 @@
 # Docker Compose `.yaml` Basics — A Guide for Dummies
 
-**Last Reviewed:** 2026-12-06
+**Last Reviewed:** 2026-12-06  
+**Related:** [Docker Volume Backup & Automation](docker-volume-backup-guide.md) · [Docker Sandboxes (`sbx`)](docker-sandbox-guide.md)
 
 A plain-English cheat sheet for writing your own `compose.yaml` files from scratch, understanding how **volumes** work, and knowing the exact workflow from blank file to running app.
 

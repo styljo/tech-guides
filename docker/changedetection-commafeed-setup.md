@@ -1,6 +1,7 @@
 # Setup Guide: Changedetection.io + CommaFeed on Docker
 
-**Last Reviewed:** 2026-12-06
+**Last Reviewed:** 2026-12-06  
+**Related:** [RSS-Bridge & CommaFeed Quick-Reference](../rss/rss-bridge-commafeed-guide.md) · [Docker Compose `.yaml` Basics](docker-compose-basics.md) · [Docker Volume Backup & Automation](docker-volume-backup-guide.md)
 
 This stack runs **Changedetection.io** (with **sockpuppetbrowser / Playwright Chrome** for JavaScript-heavy sites) and **CommaFeed** (with an embedded H2 database) together using `compose.yaml`, **Docker named volumes**, and **loopback-only (`127.0.0.1`) ports by default** *(with optional LAN/VPN access in Section 7)*.
 
