@@ -44,6 +44,7 @@ Practical tech guides, self-hosting setups, and real-world troubleshooting runbo
 | [Windows 10/11 Registry UI Colors Guide](windows/windows-registry-ui-colors-guide.md) | Non-admin `HKCU` PowerShell & `regedit` tweaks for classic Win32 backgrounds (`Control Panel\Colors`) and inactive DWM title bars (`BBGGRR`). |
 | [Windows Event Viewer Custom XML Query (Track USB PnP Events)](windows/windows-event-viewer-usb-pnp-xml-query.md) | Custom Event Viewer `<QueryList>` XML and PowerShell `Get-WinEvent -FilterXml` filter targeting `Kernel-PnP/Configuration` and `UserPnp` by Device Instance Path, with `&amp;` escaping and Event ID caveats. |
 | [Fix Random Browser & Video Black Screens (Windows MPO & Hybrid GPU)](windows/windows-mpo-browser-black-screen-fix.md) | Fix intermittent 1–3s Chromium browser/video blackouts and `Kernel_141` TDR resets on Windows 10/11 hybrid or mixed refresh-rate setups via `OverlayTestMode = 5`, with modern `#use-angle` notes and Intel PSR / GPU-pinning fallbacks. |
+| [Fix Realtek Startup Noise & Laptop Speaker Rattle (HD Audio & FxSound)](windows/windows-realtek-startup-noise-speaker-rattle-fix.md) | Eliminate legacy OEM Realtek HDA boot/headset static by switching to Microsoft's inbox `High Definition Audio Device` and stopping orphaned Realtek services, plus a 10-band FxSound (Windows) / EasyEffects (Linux) anti-rattle EQ workflow for worn laptop speakers. |
 
 ## Note-Taking Apps
 
