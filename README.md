@@ -11,7 +11,7 @@ Practical tech guides, self-hosting setups, and real-world troubleshooting runbo
 | [Docker Sandboxes (`sbx`) + Antigravity IDE / VS Code](docker/docker-sandbox-guide.md) | Set up an isolated local Hyper-V Linux microVM sandbox on Windows with Remote-SSH and a repository-scoped GitHub token. |
 | [Docker Compose `.yaml` Basics](docker/docker-compose-basics.md) | Plain-English beginner cheat sheet for writing `compose.yaml` files, named volumes vs. bind mounts, networking, and `.env` files. |
 | [Docker Volume Backup & Automation](docker/docker-volume-backup-guide.md) | Free CLI backup, restore, database dumps, and OS-scheduled automation (Windows Task Scheduler & Linux/macOS cron). |
-| [Changedetection.io + CommaFeed on Docker](docker/changedetection-commafeed-setup.md) | Complete self-hosted webpage-change monitor + RSS reader stack with `compose.yaml`, Playwright Chromium, and named-volume backups. |
+| [RSS — Changedetection.io + CommaFeed on Docker](docker/changedetection-commafeed-setup.md) | Complete self-hosted webpage-change monitor + RSS reader stack with `compose.yaml`, Playwright Chromium, and named-volume backups. |
 
 ## Dev, Git & AI Tools
 

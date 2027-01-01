@@ -1,4 +1,4 @@
-# Setup Guide: Changedetection.io + CommaFeed on Docker
+# RSS — Changedetection.io + CommaFeed on Docker
 
 **Last Reviewed:** 2026-12-06  
 **Related:** [RSS-Bridge & CommaFeed Quick-Reference](../rss/rss-bridge-commafeed-guide.md) · [Docker Compose `.yaml` Basics](docker-compose-basics.md) · [Docker Volume Backup & Automation](docker-volume-backup-guide.md)
