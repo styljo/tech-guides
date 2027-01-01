@@ -1,6 +1,6 @@
 # Joplin Maintenance & Health Check
 
-**Last Reviewed:** 2026-12-06
+**Last Reviewed:** 2027-01-01
 
 A practical maintenance toolkit for keeping Joplin lean, sync-healthy, and free of broken attachments, hidden orphaned notes, or Desktop-vs-Mobile count mismatches.
 
@@ -178,67 +178,60 @@ WHERE n.deleted_time = 0
 3. Open the **Execute SQL** tab, paste the SQL block from Section 3.2, and press **`F5`**.
 4. Delete the temporary `db_check` copy when finished.
 
-#### Option B — Zero-Download Python Check (Windows PowerShell)
+#### Option B — Zero-Download Python Check (Windows & Linux)
 
-If Python 3 is installed, run this directly in PowerShell *(best run when Joplin is idle and not actively syncing, or after **File → Quit**)* — it copies `database.sqlite` *(plus any `-wal`/`-shm` sidecar files if Joplin is open)* to `%TEMP%`, opens the copy strictly read-only via Python's built-in `sqlite3` module, prints your counts + any orphans, and deletes the temporary copy automatically:
+If Python 3 is installed, run this pure cross-platform Python check *(best run when Joplin is idle and not actively syncing, or after **File → Quit**)* — it copies `database.sqlite` *(plus any `-wal`/`-shm` sidecars if Joplin is open)* into an auto-deleted temporary directory, opens the copy strictly read-only via `sqlite3`, and prints your counts + any orphans. On **Windows**, run the PowerShell block below as-is; on **Linux/macOS (Bash)**, paste the exact same Python body inside `python3 - <<'EOF'` … `EOF`:
 
 ```powershell
-$src = "$env:USERPROFILE\.config\joplin-desktop\database.sqlite"
-$tmp = "$env:TEMP\joplin_xray_copy.sqlite"
-try {
-  Copy-Item -LiteralPath $src -Destination $tmp -Force
-  foreach ($ext in '-wal', '-shm') {
-    if (Test-Path -LiteralPath "$src$ext") {
-      Copy-Item -LiteralPath "$src$ext" -Destination "$tmp$ext" -Force
-    }
-  }
+@'
+import pathlib, shutil, sqlite3, tempfile
 
-  $env:JOPLIN_TMP_DB = $tmp
-  @'
-import os, pathlib, sqlite3
-uri = pathlib.Path(os.environ['JOPLIN_TMP_DB']).as_uri() + '?mode=ro'
-con = sqlite3.connect(uri, uri=True)
-cur = con.cursor()
+src = pathlib.Path.home() / ".config" / "joplin-desktop" / "database.sqlite"
+with tempfile.TemporaryDirectory(prefix="joplin_xray_") as td:
+    tmp = pathlib.Path(td) / "database.sqlite"
+    shutil.copy2(src, tmp)
+    for ext in ("-wal", "-shm"):
+        sidecar = src.with_name(src.name + ext)
+        if sidecar.is_file():
+            shutil.copy2(sidecar, tmp.with_name(tmp.name + ext))
 
-counts = cur.execute('''
-SELECT
-  COALESCE(SUM(CASE WHEN deleted_time = 0 THEN 1 ELSE 0 END), 0),
-  COALESCE(SUM(CASE WHEN deleted_time > 0 THEN 1 ELSE 0 END), 0),
-  COUNT(*)
-FROM notes
-''').fetchone()
-print(f'Active notes: {counts[0]} | Trashed notes: {counts[1]} | Total rows: {counts[2]}')
+    con = sqlite3.connect(tmp.resolve().as_uri() + "?mode=ro", uri=True)
+    try:
+        cur = con.cursor()
+        counts = cur.execute("""
+        SELECT
+          COALESCE(SUM(CASE WHEN deleted_time = 0 THEN 1 ELSE 0 END), 0),
+          COALESCE(SUM(CASE WHEN deleted_time > 0 THEN 1 ELSE 0 END), 0),
+          COUNT(*)
+        FROM notes
+        """).fetchone()
+        print(f"Active notes: {counts[0]} | Trashed notes: {counts[1]} | Total rows: {counts[2]}")
 
-orphans = cur.execute('''
-WITH RECURSIVE folder_chain(id, title, parent_id, deleted_time, is_broken, depth) AS (
-  SELECT id, title, parent_id, deleted_time,
-         CASE WHEN deleted_time > 0 THEN 1 ELSE 0 END, 0
-  FROM folders WHERE COALESCE(parent_id, '') = ''
-  UNION ALL
-  SELECT f.id, f.title, f.parent_id, f.deleted_time,
-         CASE WHEN fc.is_broken = 1 OR f.deleted_time > 0 THEN 1 ELSE 0 END, fc.depth + 1
-  FROM folders f JOIN folder_chain fc ON f.parent_id = fc.id
-  WHERE fc.depth < 30
-)
-SELECT 'OrphanedFolder', f.id, f.title, f.parent_id
-FROM folders f LEFT JOIN folder_chain fc ON f.id = fc.id
-WHERE f.deleted_time = 0 AND (fc.id IS NULL OR fc.is_broken = 1)
-UNION ALL
-SELECT 'OrphanedNote', n.id, n.title, n.parent_id
-FROM notes n LEFT JOIN folder_chain fc ON n.parent_id = fc.id
-WHERE n.deleted_time = 0 AND (fc.id IS NULL OR fc.is_broken = 1)
-''').fetchall()
-
-print(f'Orphans found: {len(orphans)}')
-for row in orphans:
-    print('  -', row)
-con.close()
+        orphans = cur.execute("""
+        WITH RECURSIVE folder_chain(id, title, parent_id, deleted_time, is_broken, depth) AS (
+          SELECT id, title, parent_id, deleted_time,
+                 CASE WHEN deleted_time > 0 THEN 1 ELSE 0 END, 0
+          FROM folders WHERE COALESCE(parent_id, '') = ''
+          UNION ALL
+          SELECT f.id, f.title, f.parent_id, f.deleted_time,
+                 CASE WHEN fc.is_broken = 1 OR f.deleted_time > 0 THEN 1 ELSE 0 END, fc.depth + 1
+          FROM folders f JOIN folder_chain fc ON f.parent_id = fc.id
+          WHERE fc.depth < 30
+        )
+        SELECT 'OrphanedFolder', f.id, f.title, f.parent_id
+        FROM folders f LEFT JOIN folder_chain fc ON f.id = fc.id
+        WHERE f.deleted_time = 0 AND (fc.id IS NULL OR fc.is_broken = 1)
+        UNION ALL
+        SELECT 'OrphanedNote', n.id, n.title, n.parent_id
+        FROM notes n LEFT JOIN folder_chain fc ON n.parent_id = fc.id
+        WHERE n.deleted_time = 0 AND (fc.id IS NULL OR fc.is_broken = 1)
+        """).fetchall()
+        print(f"Orphans found: {len(orphans)}")
+        for row in orphans:
+            print("  -", row)
+    finally:
+        con.close()
 '@ | python -
-} finally {
-  # Always remove the unencrypted temporary DB copy even if Python errors or you press Ctrl+C
-  Remove-Item -LiteralPath $tmp, "$tmp-wal", "$tmp-shm" -Force -ErrorAction SilentlyContinue
-  Remove-Item Env:JOPLIN_TMP_DB -ErrorAction SilentlyContinue
-}
 ```
 
 ### 3.4 Safely Un-Orphaning & Deleting Hidden Items (Local Web Clipper API)
@@ -281,6 +274,23 @@ Invoke-RestMethod -Method Put `
 ```
 
 *(When finished, run `$token = $null` to clear the variable from memory.)*
+
+**Linux / macOS *(Bash + `curl`)*:**
+```bash
+PORT=41184
+read -rsp "Paste Web Clipper token: " TOKEN; echo
+
+# Unhide an OrphanedFolder (move to top level):
+curl -sS -X PUT "http://127.0.0.1:${PORT}/folders/<orphaned-folder-id>?token=${TOKEN}" \
+  -H "Content-Type: application/json" -d '{"parent_id":""}'
+
+# Find your Rescue notebook ID, then unhide an OrphanedNote:
+curl -sS "http://127.0.0.1:${PORT}/search?query=Rescue&type=folder&token=${TOKEN}"
+curl -sS -X PUT "http://127.0.0.1:${PORT}/notes/<orphaned-note-id>?token=${TOKEN}" \
+  -H "Content-Type: application/json" -d '{"parent_id":"<visible-notebook-id>"}'
+
+unset TOKEN
+```
 
 4. The previously hidden folder or note immediately appears in Joplin Desktop. Inspect it, either rescue it or **delete it normally through the Joplin UI** (and empty Trash if desired).
 5. Click **Synchronise** on Desktop, then sync Mobile — confirm exact note-count parity and re-run Section 3.3 to confirm **`Orphans found: 0`**.

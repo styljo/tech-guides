@@ -1,10 +1,10 @@
 # Antigravity — Chat Deletion, Cleanup & Privacy Guide
 
-**Last Updated:** 2026-12-29  
-**Applies to:** `%USERPROFILE%\.gemini\<PROFILE_DIR>\` (`antigravity` by default; switch `PROFILE_DIR` to `antigravity-cli` or `antigravity-ide` at the top of any script).  
+**Last Updated:** 2027-01-01  
+**Applies to:** `~/.gemini/<PROFILE_DIR>/` (`%USERPROFILE%\.gemini\<PROFILE_DIR>\` on Windows; `antigravity` by default — switch `PROFILE_DIR` to `antigravity-cli` or `antigravity-ide` at the top of any script).  
 **Related:** [Antigravity Rules & Workspace Architecture Guide](antigravity-rules-workspace-architecture-guide.md) · [Antigravity IDE, Antigravity CLI (`agy`) & VS Code Guide](antigravity-ide-cli-vscode-guide.md)
 
-> **Prerequisites:** **Windows 10/11** with **PowerShell**, **Python 3.9+** (`python` in `PATH`), and **Google Antigravity** installed. Replace `<placeholders>` (such as `<conversation-uuid>` or `<PROFILE_DIR>`) with your own values before running commands.
+> **Prerequisites:** **Windows 10/11** (PowerShell) or **Linux** (Bash), **Python 3.9+** (`python` / `python3` in `PATH`), and **Google Antigravity** installed. Replace `<placeholders>` (such as `<conversation-uuid>` or `<PROFILE_DIR>`) with your own values before running commands.
 
 Unified reference for both **online chat deletion** (a reusable `/delete-chat` global skill while Antigravity is open) and **offline deep cleanup** (SQLite `VACUUM`, FTS5 compaction, and bulk orphan/log pruning after closing Antigravity).
 
@@ -39,8 +39,8 @@ Use this **while Antigravity is open** for everyday chat deletion plus automatic
 
 Create these two files under your global Antigravity skills directory:
 
-- **Skill Instructions:** `%USERPROFILE%\.gemini\config\skills\delete-chat\SKILL.md`
-- **Helper Script:** `%USERPROFILE%\.gemini\config\skills\delete-chat\scripts\delete_chat.py`
+- **Skill Instructions:** `~/.gemini/config/skills/delete-chat/SKILL.md` *(`%USERPROFILE%\.gemini\...` on Windows)*
+- **Helper Script:** `~/.gemini/config/skills/delete-chat/scripts/delete_chat.py`
 
 Because the skill lives in `~/.gemini/config/skills/` without `disable-slash-command: true`, Antigravity discovers it globally across all workspaces and exposes it as **`/delete-chat`**.
 
@@ -62,7 +62,7 @@ description: >-
 
 Safely deletes a target Antigravity conversation through the local
 `ConversationService` API and sweeps chat-specific filesystem leftovers inside
-`%USERPROFILE%\.gemini\antigravity\`.
+`~/.gemini/antigravity/`.
 
 ## Guardrails
 
@@ -111,7 +111,7 @@ Optional flags:
 - `--clean-all-orphans`: Also remove orphaned `implicit/<uuid>.pb` and
   `annotations/<uuid>.pbtxt` files from previously deleted chats (never deletes
   orphaned `brain/<uuid>/` folders belonging to other chats).
-- `--profile <dir>`: Target another profile under `%USERPROFILE%\.gemini\`
+- `--profile <dir>`: Target another profile under `~/.gemini/`
   (default: `antigravity`; also supports `antigravity-cli`, `antigravity-ide`).
 
 > [!NOTE]
@@ -268,7 +268,7 @@ def resolve_target(target: str) -> tuple[str, str]:
 def resolve_profile_base(profile: str) -> Path:
     if not PROFILE_RE.fullmatch(profile) or profile in (".", ".."):
         raise RuntimeError(f"Invalid profile directory: {profile!r}")
-    gemini_root = (Path(os.environ["USERPROFILE"]) / ".gemini").resolve()
+    gemini_root = (Path.home() / ".gemini").resolve()
     base = (gemini_root / profile).resolve()
     if base.parent != gemini_root or not base.is_dir():
         raise RuntimeError(f"Profile directory not found or invalid: {base}")
@@ -379,7 +379,7 @@ def main() -> int:
     parser.add_argument(
         "--profile",
         default="antigravity",
-        help="Profile directory under %%USERPROFILE%%\\.gemini\\ (default: antigravity).",
+        help="Profile directory under ~/.gemini/ (default: antigravity).",
     )
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument(
@@ -518,7 +518,7 @@ python3 ~/.gemini/config/skills/delete-chat/scripts/delete_chat.py --target curr
 
 - **Finish other work first on self-delete:** When targeting `current`, the agent completes every other requested task before calling `DeleteConversation`.
 - **Ambiguity protection:** Refuses to delete if a partial title matches more than one conversation and lists all candidates instead.
-- **Strict path & UUID validation:** Validates full UUID format and `PROFILE_DIR` (`antigravity`, `antigravity-cli`, `antigravity-ide`), rejects symlinks, and never touches paths outside `%USERPROFILE%\.gemini\<profile>\`.
+- **Strict path & UUID validation:** Validates full UUID format and `PROFILE_DIR` (`antigravity`, `antigravity-cli`, `antigravity-ide`), rejects symlinks, and never touches paths outside `~/.gemini/<profile>/`.
 - **Never modifies live `conversation_summaries.db`:** Preserves DB integrity while Antigravity is open (use **Part B — Step 2** offline when deep scrubbing is needed).
 - **Partial-failure recovery:** If `/delete-chat` fails partway through after removing `conversations/<uuid>.db`, any remaining `brain/<uuid>/` folder is flagged as `[MANUAL REVIEW]` by **Part B — Step 3**.
 
@@ -540,10 +540,11 @@ Use this **after closing Antigravity** when you want to wipe residual deleted ch
     pgrep -af 'antigravity|agy|language_server'
     ```
 - **Audit read-only first** (Step 1) and **never manually delete** active files in `conversations/`, `brain/<active-uuid>/`, `config/`, or `conversation_summaries.db`.
+- **Running Part B scripts on Linux (Bash):** All three Python scripts below are cross-platform (`Path.home()`). On **Windows**, run the PowerShell `@' ... '@ | python -` blocks as-is; on **Linux**, paste the exact same Python body inside `python3 - <<'EOF'` … `EOF`.
 
 ---
 
-### Step 1 — Read-Only Audit (PowerShell + Python)
+### Step 1 — Read-Only Audit (Python)
 
 Inspects orphaned UUID files, `brain/tempmediaStorage/`, rotated logs, and `conversation_summaries.db` stats without modifying anything:
 
@@ -556,7 +557,7 @@ PROFILE_DIR = "antigravity" # Allowed: "antigravity", "antigravity-cli", "antigr
 if PROFILE_DIR not in {"antigravity", "antigravity-cli", "antigravity-ide"}:
     raise SystemExit(f"ABORT: Unknown PROFILE_DIR: {PROFILE_DIR!r}")
 
-base = Path(os.environ["USERPROFILE"]) / ".gemini" / PROFILE_DIR
+base = Path.home() / ".gemini" / PROFILE_DIR
 conv_dir = base / "conversations"
 if not conv_dir.is_dir():
     raise SystemExit(f"ERROR: Missing conversations directory: {conv_dir}")
@@ -625,47 +626,62 @@ if db_path.is_file():
 **Close Antigravity and pause any cloud-sync touching `.gemini` first** (`VACUUM` needs ~2× the DB size in free disk space, plus ~1× for the temporary backup).
 
 Flow:
-1. Checks `tasklist` for running `antigravity` / `agy` / `language_server` processes and aborts if found *(best-effort; if another worker/AV/sync process holds a lock, Step 2's WAL checkpoint `busy != 0` aborts safely — use Sysinternals `handle.exe` if you need to identify an unknown locker)*.
+1. Checks running processes (`tasklist` on Windows, `ps -eo comm=` on Linux) for `antigravity` / `agy` / `language_server` and aborts if found *(best-effort; if another worker/AV/sync process holds a lock, Step 2's WAL checkpoint `busy != 0` aborts safely — use Sysinternals `handle.exe` on Windows or `lsof` on Linux if you need to identify an unknown locker)*.
 2. Opens the DB in autocommit mode (`PRAGMA busy_timeout = 15000`) and runs `PRAGMA wal_checkpoint(TRUNCATE)` **first** (aborting if `busy != 0`, which catches any remaining locker).
-3. Takes a verified snapshot backup via `conn.backup(dst)` into `%LOCALAPPDATA%\Temp` and checks `PRAGMA integrity_check == [("ok",)]` on the backup (unlinking partial backups on failure). *(Privacy tradeoff: this temporary backup is unencrypted in `Temp` until deleted — remove it right after verifying integrity.)*
+3. Takes a verified snapshot backup via `conn.backup(dst)` into your OS temp directory (`%LOCALAPPDATA%\Temp` on Windows, `/tmp` on Linux) and checks `PRAGMA integrity_check == [("ok",)]` on the backup (unlinking partial backups on failure). *(Privacy tradeoff: this temporary backup is unencrypted in temp storage until deleted — remove it right after verifying integrity.)*
 4. Runs FTS5 `optimize` (inside `try/except sqlite3.DatabaseError`), `VACUUM` (rewriting a fresh compacted DB file), final `wal_checkpoint(TRUNCATE)`, and full multi-row `PRAGMA integrity_check`.
 5. On error, closes `conn`, preserves the full traceback via bare `raise`, and gates rollback advice on `db_mutated` so you never overwrite an untouched/valid DB.
 
 ```powershell
 @'
-import csv, datetime, os, re, sqlite3, subprocess, tempfile, traceback
+import csv, datetime, os, re, shlex, sqlite3, subprocess, tempfile, traceback
 from pathlib import Path
 
 PROFILE_DIR = "antigravity"     # Allowed: "antigravity", "antigravity-cli", "antigravity-ide"
-ALLOW_RUNNING_PROCESSES = False # Set True only if you intentionally bypass the tasklist check
+ALLOW_RUNNING_PROCESSES = False # Set True only if you intentionally bypass the process check
 
 if PROFILE_DIR not in {"antigravity", "antigravity-cli", "antigravity-ide"}:
     raise SystemExit(f"ABORT: Unknown PROFILE_DIR: {PROFILE_DIR!r}")
 
-db_path = Path(os.environ["USERPROFILE"]) / ".gemini" / PROFILE_DIR / "conversation_summaries.db"
+db_path = Path.home() / ".gemini" / PROFILE_DIR / "conversation_summaries.db"
 if not db_path.is_file():
     raise SystemExit(f"ERROR: DB not found: {db_path}")
 
 # 1. Check for running Antigravity / CLI / language-server processes
 if not ALLOW_RUNNING_PROCESSES:
-    tl = subprocess.run(["tasklist", "/FO", "CSV", "/NH"], capture_output=True, text=True, check=False)
-    running = sorted({
-        row[0] for row in csv.reader(tl.stdout.splitlines())
-        if row and re.search(r"antigravity|agy|language_server", row[0], re.I)
-    })
+    if os.name == "nt":
+        tl = subprocess.run(["tasklist", "/FO", "CSV", "/NH"], capture_output=True, text=True, check=False)
+        running = sorted({
+            row[0] for row in csv.reader(tl.stdout.splitlines())
+            if row and re.search(r"antigravity|agy|language_server", row[0], re.I)
+        })
+    else:
+        ps = subprocess.run(["ps", "-eo", "comm="], capture_output=True, text=True, check=False)
+        running = sorted({
+            line.strip() for line in ps.stdout.splitlines()
+            if line.strip() and re.search(r"antigravity|agy|language_server", line.strip(), re.I)
+        })
     if running:
         raise SystemExit(f"ABORT: Matching processes still running: {running}. Close them first (or set ALLOW_RUNNING_PROCESSES = True).")
 
-local_tmp = Path(os.environ.get("LOCALAPPDATA", tempfile.gettempdir())) / "Temp"
+local_tmp = (Path(os.environ["LOCALAPPDATA"]) / "Temp") if (os.name == "nt" and os.environ.get("LOCALAPPDATA")) else Path(tempfile.gettempdir())
 local_tmp.mkdir(parents=True, exist_ok=True)
 bak_path = local_tmp / f"conversation_summaries_backup_{datetime.datetime.now().strftime('%Y%m%d_%H%M%S')}.db"
 
-ps_q = lambda p: "'" + str(p).replace("'", "''") + "'"
-restore_cmd = (
-    f"Remove-Item -Force -ErrorAction SilentlyContinue {ps_q(str(db_path) + '-wal')},{ps_q(str(db_path) + '-shm')},{ps_q(str(db_path) + '-journal')}; "
-    f"Copy-Item -Force {ps_q(bak_path)} {ps_q(db_path)}"
-)
-delete_bak_cmd = f"Remove-Item -Force {ps_q(bak_path)}"
+if os.name == "nt":
+    ps_q = lambda p: "'" + str(p).replace("'", "''") + "'"
+    restore_cmd = (
+        f"Remove-Item -Force -ErrorAction SilentlyContinue {ps_q(str(db_path) + '-wal')},{ps_q(str(db_path) + '-shm')},{ps_q(str(db_path) + '-journal')}; "
+        f"Copy-Item -Force {ps_q(bak_path)} {ps_q(db_path)}"
+    )
+    delete_bak_cmd = f"Remove-Item -Force {ps_q(bak_path)}"
+else:
+    q = lambda p: shlex.quote(str(p))
+    restore_cmd = (
+        f"rm -f {q(str(db_path) + '-wal')} {q(str(db_path) + '-shm')} {q(str(db_path) + '-journal')} && "
+        f"cp -f {q(bak_path)} {q(db_path)}"
+    )
+    delete_bak_cmd = f"rm -f {q(bak_path)}"
 
 before_mb = db_path.stat().st_size / 1048576
 conn = sqlite3.connect(str(db_path), timeout=15.0, isolation_level=None)
@@ -782,7 +798,7 @@ KEEP_RECENT_LOGS = 5              # Preserves recent debug/crash logs (set to 1 
 if PROFILE_DIR not in {"antigravity", "antigravity-cli", "antigravity-ide"}:
     raise SystemExit(f"ABORT: Unknown PROFILE_DIR: {PROFILE_DIR!r}")
 
-base = Path(os.environ["USERPROFILE"]) / ".gemini" / PROFILE_DIR
+base = Path.home() / ".gemini" / PROFILE_DIR
 conv_dir = base / "conversations"
 if not conv_dir.is_dir():
     raise SystemExit(f"ABORT: conversations/ directory not found: {conv_dir}")
@@ -889,8 +905,8 @@ print(f"  TOTAL: {total_files} file(s), {total_bytes/1048576:.2f} MB ({total_byt
 
 ## 4. Extra Places to Remember
 
-- **Temp backups (`%LOCALAPPDATA%\Temp\conversation_summaries_backup_*.db`):** Check occasionally that no leftover Step 2 backups remain after verifying DB integrity.
-- **Workspace `.gemini\` folder:** Check if your project root has a local `.gemini\` directory with temporary artifacts or rules.
-- **Antigravity CLI (`%USERPROFILE%\.gemini\antigravity-cli\`):** Set `PROFILE_DIR = "antigravity-cli"` in Part B Steps 1–3, and separately review its unindexed plaintext `history.jsonl`.
-- **Legacy IDE folder (`%USERPROFILE%\.gemini\antigravity-ide\`):** Set `PROFILE_DIR = "antigravity-ide"` in Part B Steps 1 and 3 if you still use older IDE sessions.
+- **Temp backups (`conversation_summaries_backup_*.db` in `%LOCALAPPDATA%\Temp` on Windows / `/tmp` on Linux):** Check occasionally that no leftover Step 2 backups remain after verifying DB integrity.
+- **Workspace `.gemini/` folder:** Check if your project root has a local `.gemini/` directory with temporary artifacts or rules.
+- **Antigravity CLI (`~/.gemini/antigravity-cli/`):** Set `PROFILE_DIR = "antigravity-cli"` in Part B Steps 1–3, and separately review its unindexed plaintext `history.jsonl`.
+- **Legacy IDE folder (`~/.gemini/antigravity-ide/`):** Set `PROFILE_DIR = "antigravity-ide"` in Part B Steps 1 and 3 if you still use older IDE sessions.
 - **Meta-reminder:** If you ask an AI chat to inspect or list your deleted chats, that inspection chat's own transcript will mention the IDs/titles you looked up until that chat is also deleted and vacuumed.

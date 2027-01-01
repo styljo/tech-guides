@@ -18,10 +18,10 @@ Practical tech guides, self-hosting setups, and real-world troubleshooting runbo
 | Guide | Description |
 | :--- | :--- |
 | [Git & GitHub Daily Workflow & Reference](dev/git-github-basics-guide.md) | Modern daily Git workflow (`switch`, `restore`, `init -b main`), merge-conflict recovery, `.gitignore` safety, and cheat sheet. |
-| [Git SSH Commit Signing (Windows & GitHub)](dev/git-ssh-commit-signing-guide.md) | Zero-GPG Windows OpenSSH commit signing setup (`ssh-agent`, GitHub Signing Key, passphrase rotation, and post-format recovery) for green `Verified` badges. |
+| [Git SSH Commit Signing (Windows, Linux & GitHub)](dev/git-ssh-commit-signing-guide.md) | Zero-GPG OpenSSH commit signing setup for Windows 11 and Linux (`ssh-agent`, GitHub Signing Key, passphrase rotation, and post-format recovery) for green `Verified` badges. |
 | [Antigravity IDE, Antigravity CLI (`agy`) & VS Code](dev/antigravity-ide-cli-vscode-guide.md) | Windows reference for Antigravity IDE, `agy` CLI flags/commands, VS Code, Joplin `Ctrl+E` Markdown editing, and extension mirroring. |
 | [Antigravity Rules & Workspace Architecture](dev/antigravity-rules-workspace-architecture-guide.md) | Configure `AGENTS.md` / `GEMINI.md` and `.agents/rules/`, understand discovery boundaries & size limits, and manage Windows NTFS junctions safely. |
-| [Antigravity — Chat Deletion, Cleanup & Privacy Guide](dev/antigravity-chat-deletion-cleanup-privacy-guide.md) | Reusable `/delete-chat` global skill (`ConversationService` API + leftover sweep) and offline Windows PowerShell/Python runbook for `conversation_summaries.db` FTS5/VACUUM compaction and orphan pruning. |
+| [Antigravity — Chat Deletion, Cleanup & Privacy Guide](dev/antigravity-chat-deletion-cleanup-privacy-guide.md) | Reusable cross-platform `/delete-chat` global skill (`ConversationService` API + leftover sweep) and offline Windows/Linux Python runbook for `conversation_summaries.db` FTS5/VACUUM compaction and orphan pruning. |
 
 ## Network & Security
 
@@ -50,7 +50,7 @@ Practical tech guides, self-hosting setups, and real-world troubleshooting runbo
 | :--- | :--- |
 | [Joplin Format & Reinstall Migration](note-apps/joplin-format-reinstall-migration-guide.md) | Migrate Joplin across Windows & Linux formats/reinstalls while preserving 100% of notes, plugins, plugin settings, and custom CSS. |
 | [Joplin Batch Image Resize (PowerShell + Attaché)](note-apps/joplin-batch-image-resize-guide.md) | Safely downscale oversized Joplin images on Windows with EXIF orientation handling and non-destructive staging. |
-| [Joplin Maintenance & Health Check](note-apps/joplin-maintenance-health-check.md) | Preventive settings, Windows PowerShell broken-link/0-byte resource audit, and SQLite + Web Clipper API orphan/sync-parity forensics. |
+| [Joplin Maintenance & Health Check](note-apps/joplin-maintenance-health-check.md) | Preventive settings, Windows PowerShell broken-link/0-byte resource audit, and cross-platform Python SQLite + Web Clipper API (`PowerShell`/`curl`) orphan/sync-parity forensics. |
 | [Joplin Hotfolder Plugin Setup & Usage](note-apps/joplin-hotfolder-plugin-guide.md) | Auto-ingest files dropped on PC or phone into Joplin Desktop via a cloud-synced watched folder, with Files On-Demand and source-deletion guardrails. |
 | [Joplin Print & Screen Spacing Stylesheet](note-apps/joplin-pdf-export-print-stylesheet.md) | Clean `@media screen` spacing and `@media print` CSS (`userstyle.css`) for readable Desktop notes, justified paragraphs, wrapped code blocks, and copy-paste-safe PDF exports. |
 | [Obsidian PDF Export Print Stylesheet](note-apps/obsidian-pdf-export-print-stylesheet.md) | Clean `@media print` CSS snippet (`pdf-export.css`) for polished Obsidian PDF exports without changing your on-screen theme. |
@@ -66,7 +66,7 @@ Practical tech guides, self-hosting setups, and real-world troubleshooting runbo
 
 | Guide | Description |
 | :--- | :--- |
-| [ArchiSteamFarm (ASF) Setup & Usage (Windows Portable)](gaming/archisteamfarm-setup-guide.md) | Security-first Windows setup for Steam trading-card farming, `ASF-ui`, refresh-token login without plaintext passwords, and essential commands. |
+| [ArchiSteamFarm (ASF) Setup & Usage (Windows & Linux Portable)](gaming/archisteamfarm-setup-guide.md) | Security-first Windows & Linux portable setup for Steam trading-card farming, `ASF-ui`, refresh-token login without plaintext passwords, and essential commands. |
 | [Claim Free Steam Games & Licenses from Mobile Browser](gaming/steam-claim-free-licenses-mobile.md) | Claim free Steam packages (`SubID`) directly from Android Chrome/Brave using `AddFreeLicense()` or a one-tap bookmarklet. |
 
 ## General & Workflow
