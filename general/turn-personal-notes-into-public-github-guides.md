@@ -10,6 +10,7 @@ A reusable checklist for taking a polished personal note from **Joplin** and tur
 
 - **Joplin (Private):** Your working notebook — real local paths, usernames, emails, private IPs, token labels, drafts, and older versions.
 - **GitHub (Public):** Finished, generic guides with **zero personal identifiers** — organized in **one single repo** (e.g., `tech-guides` with an **MIT License**) rather than separate repos per guide.
+  - *Specific tools, not vague theory:* "Generic" means scrubbing personal identifiers — **not** stripping out concrete tools or real multi-tool pipelines you actually tested. Keep the exact stack and battle-tested gotchas, and add a brief modularity note when readers can easily swap individual components.
 
 ### Recommended Public Repo Layout
 ```text

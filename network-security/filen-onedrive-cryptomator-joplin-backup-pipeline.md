@@ -6,6 +6,8 @@
 
 This guide turns a **Filen 50 GB** zero-knowledge cloud account into an automated off-site backup mirror for a **OneDrive** folder (including **Cryptomator** encrypted vaults) and **Joplin** notes — giving you **3 copies across 2 independent off-site cloud providers** (`Local PC + Primary Cloud + Zero-Knowledge Off-Site Mirror`, plus optional air-gapped **3-2-1-1-0** with the external HDD in Section 6) with zero friction in your daily workflow.
 
+*(Every layer is modular — if you don't use OneDrive, Cryptomator, or Joplin, simply point Sync Pair 1 at any local folder such as Google Drive, Dropbox, or `Documents`, omit Sync Pair 2 from `syncPairs.json`, and reuse the scheduled `@filen/cli` + `run_filen_backup.py` runner as-is.)*
+
 ---
 
 ## Why Sync Is Not a Backup
