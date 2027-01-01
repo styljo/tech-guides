@@ -52,7 +52,7 @@ Practical tech guides, self-hosting setups, and real-world troubleshooting runbo
 | [Joplin Batch Image Resize (PowerShell + Attaché)](note-apps/joplin-batch-image-resize-guide.md) | Safely downscale oversized Joplin images on Windows with EXIF orientation handling and non-destructive staging. |
 | [Joplin Maintenance & Health Check](note-apps/joplin-maintenance-health-check.md) | Preventive settings, Windows PowerShell broken-link/0-byte resource audit, and SQLite + Web Clipper API orphan/sync-parity forensics. |
 | [Joplin Hotfolder Plugin Setup & Usage](note-apps/joplin-hotfolder-plugin-guide.md) | Auto-ingest files dropped on PC or phone into Joplin Desktop via a cloud-synced watched folder, with Files On-Demand and source-deletion guardrails. |
-| [Joplin PDF Export Print Stylesheet](note-apps/joplin-pdf-export-print-stylesheet.md) | Clean `@media print` CSS (`userstyle.css`) for justified paragraphs, wrapped code blocks, and copy-paste-safe PDF exports. |
+| [Joplin Print & Screen Spacing Stylesheet](note-apps/joplin-pdf-export-print-stylesheet.md) | Clean `@media screen` spacing and `@media print` CSS (`userstyle.css`) for readable Desktop notes, justified paragraphs, wrapped code blocks, and copy-paste-safe PDF exports. |
 | [Obsidian PDF Export Print Stylesheet](note-apps/obsidian-pdf-export-print-stylesheet.md) | Clean `@media print` CSS snippet (`pdf-export.css`) for polished Obsidian PDF exports without changing your on-screen theme. |
 
 ## RSS & Web Monitoring
