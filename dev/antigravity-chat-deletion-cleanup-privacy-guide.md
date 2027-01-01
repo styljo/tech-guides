@@ -493,10 +493,11 @@ if __name__ == "__main__":
 - **Also sweep older orphaned `implicit/` & `annotations/` files:**
   - `/delete-chat current --clean-all-orphans`
 
-### Direct Script Usage (PowerShell)
+### Direct Script Usage
 
 *(Requires running inside an Antigravity agent shell where `ANTIGRAVITY_LS_ADDRESS`, `ANTIGRAVITY_CSRF_TOKEN`, and `ANTIGRAVITY_CONVERSATION_ID` are populated.)*
 
+**Windows (PowerShell):**
 ```powershell
 # Preview target conversation & files without deleting anything
 python "$env:USERPROFILE\.gemini\config\skills\delete-chat\scripts\delete_chat.py" --target "Chat Title" --dry-run
@@ -506,6 +507,11 @@ python "$env:USERPROFILE\.gemini\config\skills\delete-chat\scripts\delete_chat.p
 
 # Delete current chat + also sweep orphaned implicit/annotations from older deleted chats
 python "$env:USERPROFILE\.gemini\config\skills\delete-chat\scripts\delete_chat.py" --target current --execute --clean-all-orphans
+```
+
+**Linux (Bash):**
+```bash
+python3 ~/.gemini/config/skills/delete-chat/scripts/delete_chat.py --target current --execute --clean-all-orphans
 ```
 
 ### Built-In Guardrails
@@ -524,10 +530,15 @@ Use this **after closing Antigravity** when you want to wipe residual deleted ch
 
 ### Before You Start
 
-- **Close Antigravity & background daemons first:** Closing the UI doesn't always stop background CLI, Electron, or language-server processes immediately, and cloud-sync clients (OneDrive/Dropbox) can also hold locks during `VACUUM`. Check in PowerShell before Step 2:
-  ```powershell
-  Get-Process | Where-Object { $_.ProcessName -match 'antigravity|agy|language_server' } | Select-Object ProcessName, Id
-  ```
+- **Close Antigravity & background daemons first:** Closing the UI doesn't always stop background CLI, Electron, or language-server processes immediately, and cloud-sync clients (OneDrive/Dropbox) can also hold locks during `VACUUM`. Check before Step 2:
+  - **Windows (PowerShell):**
+    ```powershell
+    Get-Process | Where-Object { $_.ProcessName -match 'antigravity|agy|language_server' } | Select-Object ProcessName, Id
+    ```
+  - **Linux (Bash):**
+    ```bash
+    pgrep -af 'antigravity|agy|language_server'
+    ```
 - **Audit read-only first** (Step 1) and **never manually delete** active files in `conversations/`, `brain/<active-uuid>/`, `config/`, or `conversation_summaries.db`.
 
 ---

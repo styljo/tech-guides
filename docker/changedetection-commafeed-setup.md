@@ -201,6 +201,9 @@ docker compose up -d
 ## 6. Common Management Commands
 
 ```bash
+# Start stack in background
+docker compose up -d
+
 # Check container status
 docker compose ps
 
